@@ -142,7 +142,8 @@ body{font-family:Inter,Arial,sans-serif;letter-spacing:.1px}
 <input id="phone" class="field" placeholder="Phone Number">
 <input id="address" class="field" placeholder="Full Delivery Address">
 <select id="payment" class="field"><option value="Cash on Delivery">Cash on Delivery</option><option value="bKash">bKash</option><option value="Nagad">Nagad</option></select>
-<div class="note">Payment instructions for bKash/Nagad can be added later.</div>
+<select id="delivery" class="field" onchange="updateCart()"><option value="70">Dhaka City — Delivery ৳70</option><option value="130">Outside Dhaka — Delivery ৳130</option></select>
+<div class="note">Delivery charge is added separately: Dhaka ৳70 • Outside Dhaka ৳130.</div>
 <button class="btn btn-primary" onclick="sendOrder()">SEND ORDER VIA WHATSAPP</button>
 </div>
 </div>
@@ -415,9 +416,11 @@ function removeCart(i){cart.splice(i,1);updateCart();}
 function updateCart(){
   document.getElementById("count").textContent=cart.length;
   document.getElementById("cartItems").innerHTML=cart.length ? cart.map((x,i)=>`
-    <div class="cart-line"><div><b>${x.name}</b><br><small style="color:#999">Size: ${x.size} • ৳${x.price}</small></div><button class="remove" onclick="removeCart(${i})">Remove</button></div>
+    <div class="cart-line"><div><b>Product #${String(x.id).padStart(3,"0")}</b><br><small style="color:#999">Size: ${x.size} • ৳${x.price}</small></div><button class="remove" onclick="removeCart(${i})">Remove</button></div>
   `).join("") : '<p style="color:#999">Your cart is empty.</p>';
-  document.getElementById("total").textContent="Total: ৳"+cart.reduce((a,b)=>a+b.price,0);
+  const subtotal=cart.reduce((a,b)=>a+b.price,0);
+  const delivery=cart.length ? Number(document.getElementById("delivery").value||70) : 0;
+  document.getElementById("total").innerHTML=`Subtotal: ৳${subtotal}<br><small style="font-size:14px;color:#aaa;font-weight:normal">Delivery: ৳${delivery}</small><br>Total: ৳${subtotal+delivery}`;
 }
 
 function openCart(){document.getElementById("cartModal").classList.add("open");updateCart();}
@@ -429,10 +432,13 @@ function sendOrder(){
   const ph=document.getElementById("phone").value.trim();
   const ad=document.getElementById("address").value.trim();
   const pay=document.getElementById("payment").value;
+  const delivery=Number(document.getElementById("delivery").value||70);
+  const deliveryText=delivery===70 ? "Dhaka City" : "Outside Dhaka";
   if(!n||!ph||!ad){alert("Please fill in Name, Phone and Address.");return;}
-  const lines=cart.map((x,i)=>`${i+1}. ${x.name} | Size: ${x.size} | ৳${x.price}`).join("\n");
-  const total=cart.reduce((a,b)=>a+b.price,0);
-  const message=`IS Urban Zone Order\n\nName: ${n}\nPhone: ${ph}\nAddress: ${ad}\nPayment: ${pay}\n\nProducts:\n${lines}\n\nTotal: ৳${total}`;
+  const lines=cart.map((x,i)=>`${i+1}. Product #${String(x.id).padStart(3,"0")} | Size: ${x.size} | ৳${x.price}`).join("\n");
+  const subtotal=cart.reduce((a,b)=>a+b.price,0);
+  const total=subtotal+delivery;
+  const message=`IS Urban Zone Order\n\nName: ${n}\nPhone: ${ph}\nAddress: ${ad}\nPayment: ${pay}\nDelivery: ${deliveryText} | ৳${delivery}\n\nProducts:\n${lines}\n\nSubtotal: ৳${subtotal}\nDelivery: ৳${delivery}\nTotal: ৳${total}`;
   const whatsapp="8801626791104";
   window.open("https://wa.me/"+whatsapp+"?text="+encodeURIComponent(message),"_blank");
 }
