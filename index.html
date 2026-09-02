@@ -80,6 +80,11 @@ body{font-family:Inter,Arial,sans-serif;letter-spacing:.1px}
 }
 </style>
 
+<style>
+/* Final polish */
+.delivery-box{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:2px}.delivery-option{border:1px solid var(--line);border-radius:6px;padding:12px;background:#0d0d0d;cursor:pointer;transition:.2s}.delivery-option:hover{border-color:var(--accent)}.delivery-option strong{display:block;color:#f5f1e8;font-size:13px}.delivery-option span{display:block;color:#999;font-size:11px;margin-top:4px}.delivery-option.active{border-color:var(--accent);box-shadow:0 0 0 1px rgba(216,179,106,.18) inset}.summary{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}.summary-row{display:flex;justify-content:space-between;gap:16px;color:#aaa;font-size:13px;margin:7px 0}.summary-row.final{color:var(--accent2);font-size:20px;font-weight:900;margin-top:12px}.checkout-note{font-size:11px;color:#777;line-height:1.5;margin-top:3px}.required{color:#d8b36a}.empty{padding:35px 10px;text-align:center;color:#777;border:1px dashed #292929;border-radius:6px}
+@media(max-width:650px){.delivery-box{grid-template-columns:1fr}.modal{padding:10px}.modal-box{padding:18px;max-height:94vh}.modal-box h2{font-size:28px}.card-media{aspect-ratio:3/4}.card-row{grid-template-columns:1fr}.add{min-height:44px}.icon-btn{padding:9px 12px}.cart-btn{padding:10px 13px}}
+</style>
 </head>
 <body>
 <div class="topbar">Premium Drop Shoulder Collection • IS Urban Zone</div>
@@ -142,8 +147,12 @@ body{font-family:Inter,Arial,sans-serif;letter-spacing:.1px}
 <input id="phone" class="field" placeholder="Phone Number">
 <input id="address" class="field" placeholder="Full Delivery Address">
 <select id="payment" class="field"><option value="Cash on Delivery">Cash on Delivery</option><option value="bKash">bKash</option><option value="Nagad">Nagad</option></select>
-<select id="delivery" class="field" onchange="updateCart()"><option value="70">Dhaka City — Delivery ৳70</option><option value="130">Outside Dhaka — Delivery ৳130</option></select>
-<div class="note">Delivery charge is added separately: Dhaka ৳70 • Outside Dhaka ৳130.</div>
+<div class="delivery-box" aria-label="Delivery area">
+  <div id="dhakaOption" class="delivery-option active" onclick="setDelivery(70)"><strong>Dhaka City</strong><span>Delivery charge ৳70</span></div>
+  <div id="outsideOption" class="delivery-option" onclick="setDelivery(130)"><strong>Outside Dhaka</strong><span>Delivery charge ৳130</span></div>
+</div>
+<select id="delivery" class="field" style="display:none"><option value="70">Dhaka City</option><option value="130">Outside Dhaka</option></select>
+<div class="checkout-note">Product price and delivery charge are shown separately. Delivery: Dhaka ৳70 • Outside Dhaka ৳130.</div>
 <button class="btn btn-primary" onclick="sendOrder()">SEND ORDER VIA WHATSAPP</button>
 </div>
 </div>
@@ -420,8 +429,12 @@ function updateCart(){
   `).join("") : '<p style="color:#999">Your cart is empty.</p>';
   const subtotal=cart.reduce((a,b)=>a+b.price,0);
   const delivery=cart.length ? Number(document.getElementById("delivery").value||70) : 0;
-  document.getElementById("total").innerHTML=`Subtotal: ৳${subtotal}<br><small style="font-size:14px;color:#aaa;font-weight:normal">Delivery: ৳${delivery}</small><br>Total: ৳${subtotal+delivery}`;
+  document.getElementById("total").innerHTML=`<div class="summary"><div class="summary-row"><span>Product Subtotal</span><b>৳${subtotal}</b></div><div class="summary-row"><span>Delivery Charge</span><b>৳${delivery}</b></div><div class="summary-row final"><span>Grand Total</span><b>৳${subtotal+delivery}</b></div></div>`;
+  document.getElementById("dhakaOption").classList.toggle("active",delivery===70);
+  document.getElementById("outsideOption").classList.toggle("active",delivery===130);
 }
+
+function setDelivery(amount){document.getElementById("delivery").value=String(amount);updateCart();}
 
 function openCart(){document.getElementById("cartModal").classList.add("open");updateCart();}
 function closeCart(){document.getElementById("cartModal").classList.remove("open");}
@@ -444,6 +457,8 @@ function sendOrder(){
 }
 
 loadProducts();
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCart();});
+document.getElementById("cartModal").addEventListener("click",e=>{if(e.target.id==="cartModal")closeCart();});
 </script>
 </body>
 </html>
