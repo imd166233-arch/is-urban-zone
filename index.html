@@ -105,6 +105,209 @@ h1,h2,h3{font-family:Georgia,"Times New Roman",serif}h1{font-size:clamp(52px,7vw
 </div>
 
 <script>
+const DROP_IMAGES = [
+  "IS-Urban-Zone-Adidas-01.jpg",
+  "IS-Urban-Zone-Adidas-02.jpg",
+  "IS-Urban-Zone-Adidas-03.jpg",
+  "IS-Urban-Zone-Adidas-04.jpg",
+  "IS-Urban-Zone-Adidas-05.jpg",
+  "IS-Urban-Zone-Adidas-06.jpg",
+  "IS-Urban-Zone-Alo-01.jpg",
+  "IS-Urban-Zone-Alo-02.jpg",
+  "IS-Urban-Zone-Alo-03.jpg",
+  "IS-Urban-Zone-Alo-04.jpg",
+  "IS-Urban-Zone-Alo-05.jpg",
+  "IS-Urban-Zone-Alo-06.jpg",
+  "IS-Urban-Zone-Alo-07.jpg",
+  "IS-Urban-Zone-Alpha-01.jpg",
+  "IS-Urban-Zone-Alpha-02.jpg",
+  "IS-Urban-Zone-Alpha-03.jpg",
+  "IS-Urban-Zone-Alpha-04.jpg",
+  "IS-Urban-Zone-Alpha-05.jpg",
+  "IS-Urban-Zone-Alpha-06.jpg",
+  "IS-Urban-Zone-AW-01.jpg",
+  "IS-Urban-Zone-AW-02.jpg",
+  "IS-Urban-Zone-AW-03.jpg",
+  "IS-Urban-Zone-AW-04.jpg",
+  "IS-Urban-Zone-AW-05.jpg",
+  "IS-Urban-Zone-Balmain-01.jpg",
+  "IS-Urban-Zone-Balmain-02.jpg",
+  "IS-Urban-Zone-Balmain-03.jpg",
+  "IS-Urban-Zone-Balmain-04.jpg",
+  "IS-Urban-Zone-Balmain-05.jpg",
+  "IS-Urban-Zone-Balmain-06.jpg",
+  "IS-Urban-Zone-Balmain-07.jpg",
+  "IS-Urban-Zone-California-01.jpg",
+  "IS-Urban-Zone-California-02.jpg",
+  "IS-Urban-Zone-California-03.jpg",
+  "IS-Urban-Zone-California-04.jpg",
+  "IS-Urban-Zone-California-05.jpg",
+  "IS-Urban-Zone-Cartoon-01.jpg",
+  "IS-Urban-Zone-Cartoon-02.jpg",
+  "IS-Urban-Zone-Cartoon-03.jpg",
+  "IS-Urban-Zone-Cartoon-04.jpg",
+  "IS-Urban-Zone-Cartoon-05.jpg",
+  "IS-Urban-Zone-Cartoon-06.jpg",
+  "IS-Urban-Zone-Cartoon-07.jpg",
+  "IS-Urban-Zone-Celine-01.jpg",
+  "IS-Urban-Zone-Celine-02.jpg",
+  "IS-Urban-Zone-Celine-03.jpg",
+  "IS-Urban-Zone-Celine-04.jpg",
+  "IS-Urban-Zone-Dog-01.jpg",
+  "IS-Urban-Zone-Dog-02.jpg",
+  "IS-Urban-Zone-Dog-03.jpg",
+  "IS-Urban-Zone-Dog-04.jpg",
+  "IS-Urban-Zone-Fila-01.jpg",
+  "IS-Urban-Zone-Fila-02.jpg",
+  "IS-Urban-Zone-Fila-03.jpg",
+  "IS-Urban-Zone-Fila-04.jpg",
+  "IS-Urban-Zone-Friend-01.jpg",
+  "IS-Urban-Zone-Friend-02.jpg",
+  "IS-Urban-Zone-Friend-03.jpg",
+  "IS-Urban-Zone-Friend-04.jpg",
+  "IS-Urban-Zone-Friend-05.jpg",
+  "IS-Urban-Zone-Galactic-01.jpg",
+  "IS-Urban-Zone-Galactic-02.jpg",
+  "IS-Urban-Zone-Galactic-03.jpg",
+  "IS-Urban-Zone-Galactic-04.jpg",
+  "IS-Urban-Zone-Galactic-05.jpg",
+  "IS-Urban-Zone-Galactic-06.jpg",
+  "IS-Urban-Zone-Galactic-07.jpg",
+  "IS-Urban-Zone-Galactic-08.jpg",
+  "IS-Urban-Zone-Graphic-01.jpg",
+  "IS-Urban-Zone-Graphic-02.jpg",
+  "IS-Urban-Zone-Graphic-03.jpg",
+  "IS-Urban-Zone-Graphic-04.jpg",
+  "IS-Urban-Zone-Graphic-05.jpg",
+  "IS-Urban-Zone-Graphic-06.jpg",
+  "IS-Urban-Zone-Graphic-07.jpg",
+  "IS-Urban-Zone-Hilfiger-01.jpg",
+  "IS-Urban-Zone-Hilfiger-02.jpg",
+  "IS-Urban-Zone-Hilfiger-03.jpg",
+  "IS-Urban-Zone-Hilfiger-04.jpg",
+  "IS-Urban-Zone-Hilfiger-05.jpg",
+  "IS-Urban-Zone-Hilfiger-06.jpg",
+  "IS-Urban-Zone-Lee-01.jpg",
+  "IS-Urban-Zone-Lee-02.jpg",
+  "IS-Urban-Zone-Lee-03.jpg",
+  "IS-Urban-Zone-Lee-04.jpg",
+  "IS-Urban-Zone-Lee-05.jpg",
+  "IS-Urban-Zone-Lee-06.jpg",
+  "IS-Urban-Zone-Lee-07.jpg",
+  "IS-Urban-Zone-Lee-08.jpg",
+  "IS-Urban-Zone-Lee-09.jpg",
+  "IS-Urban-Zone-LV-01.jpg",
+  "IS-Urban-Zone-LV-02.jpg",
+  "IS-Urban-Zone-LV-03.jpg",
+  "IS-Urban-Zone-LV-04.jpg",
+  "IS-Urban-Zone-LV-05.jpg",
+  "IS-Urban-Zone-LV-06.jpg",
+  "IS-Urban-Zone-Man-01.jpg",
+  "IS-Urban-Zone-Man-02.jpg",
+  "IS-Urban-Zone-Man-03.jpg",
+  "IS-Urban-Zone-Man-04.jpg",
+  "IS-Urban-Zone-Man-05.jpg",
+  "IS-Urban-Zone-MpMuke-01.jpg",
+  "IS-Urban-Zone-MpMuke-02.jpg",
+  "IS-Urban-Zone-MpMuke-03.jpg",
+  "IS-Urban-Zone-MpMuke-04.jpg",
+  "IS-Urban-Zone-North-Face-01.jpg",
+  "IS-Urban-Zone-North-Face-02.jpg",
+  "IS-Urban-Zone-North-Face-03.jpg",
+  "IS-Urban-Zone-North-Face-04.jpg",
+  "IS-Urban-Zone-North-Face-05.jpg",
+  "IS-Urban-Zone-North-Face-06.jpg",
+  "IS-Urban-Zone-North-Face-07.jpg",
+  "IS-Urban-Zone-NY-01.jpg",
+  "IS-Urban-Zone-NY-02.jpg",
+  "IS-Urban-Zone-NY-03.jpg",
+  "IS-Urban-Zone-NY-04.jpg",
+  "IS-Urban-Zone-NY-05.jpg",
+  "IS-Urban-Zone-NY-06.jpg",
+  "IS-Urban-Zone-P-Mock-01.jpg",
+  "IS-Urban-Zone-P-Mock-02.jpg",
+  "IS-Urban-Zone-P-Mock-03.jpg",
+  "IS-Urban-Zone-P-Mock-04.jpg",
+  "IS-Urban-Zone-P-Mock-05.jpg",
+  "IS-Urban-Zone-P-Mock-06.jpg",
+  "IS-Urban-Zone-P-Mock-Guitar-01.jpg",
+  "IS-Urban-Zone-P-Mock-Guitar-02.jpg",
+  "IS-Urban-Zone-P-Mock-Guitar-03.jpg",
+  "IS-Urban-Zone-Paris-01.jpg",
+  "IS-Urban-Zone-Paris-02.jpg",
+  "IS-Urban-Zone-Paris-03.jpg",
+  "IS-Urban-Zone-Paris-04.jpg",
+  "IS-Urban-Zone-Paris-05.jpg",
+  "IS-Urban-Zone-Paris-06.jpg",
+  "IS-Urban-Zone-Paris-07.jpg",
+  "IS-Urban-Zone-Paris-08.jpg",
+  "IS-Urban-Zone-Paris-09.jpg",
+  "IS-Urban-Zone-Paris-10.jpg",
+  "IS-Urban-Zone-Paris-11.jpg",
+  "IS-Urban-Zone-Paris-12.jpg",
+  "IS-Urban-Zone-Paris-13.jpg",
+  "IS-Urban-Zone-Paris-14.jpg",
+  "IS-Urban-Zone-Paris-15.jpg",
+  "IS-Urban-Zone-Paris-16.jpg",
+  "IS-Urban-Zone-Paris-Graphic-01.jpg",
+  "IS-Urban-Zone-Puma-01.jpg",
+  "IS-Urban-Zone-Puma-02.jpg",
+  "IS-Urban-Zone-Puma-03.jpg",
+  "IS-Urban-Zone-Puma-04.jpg",
+  "IS-Urban-Zone-Puma-05.jpg",
+  "IS-Urban-Zone-Puma-06.jpg",
+  "IS-Urban-Zone-Puma-07.jpg",
+  "IS-Urban-Zone-Puma-08.jpg",
+  "IS-Urban-Zone-Puma-09.jpg",
+  "IS-Urban-Zone-Puma-10.jpg",
+  "IS-Urban-Zone-Puma-11.jpg",
+  "IS-Urban-Zone-Puma-12.jpg",
+  "IS-Urban-Zone-Romance-Lee-01.jpg",
+  "IS-Urban-Zone-Romance-Lee-02.jpg",
+  "IS-Urban-Zone-Romance-Lee-03.jpg",
+  "IS-Urban-Zone-Romance-Lee-04.jpg",
+  "IS-Urban-Zone-Romance-Lee-05.jpg",
+  "IS-Urban-Zone-Romance-Lee-06.jpg",
+  "IS-Urban-Zone-Romance-Lee-07.jpg",
+  "IS-Urban-Zone-Romance-Lee-08.jpg",
+  "IS-Urban-Zone-Santa-01.jpg",
+  "IS-Urban-Zone-Santa-02.jpg",
+  "IS-Urban-Zone-Santa-03.jpg",
+  "IS-Urban-Zone-Santa-04.jpg",
+  "IS-Urban-Zone-Santa-05.jpg",
+  "IS-Urban-Zone-Santa-06.jpg",
+  "IS-Urban-Zone-Santa-07.jpg",
+  "IS-Urban-Zone-Santa-08.jpg",
+  "IS-Urban-Zone-STA-01.jpg",
+  "IS-Urban-Zone-STA-02.jpg",
+  "IS-Urban-Zone-STA-03.jpg",
+  "IS-Urban-Zone-STA-04.jpg",
+  "IS-Urban-Zone-Typography-01.jpg",
+  "IS-Urban-Zone-Typography-02.jpg",
+  "IS-Urban-Zone-Typography-03.jpg",
+  "IS-Urban-Zone-Typography-04.jpg",
+  "IS-Urban-Zone-Typography-05.jpg",
+  "IS-Urban-Zone-Typography-06.jpg",
+  "IS-Urban-Zone-Typography-07.jpg",
+  "IS-Urban-Zone-USA-01.jpg",
+  "IS-Urban-Zone-USA-02.jpg",
+  "IS-Urban-Zone-USA-03.jpg",
+  "IS-Urban-Zone-USA-04.jpg",
+  "IS-Urban-Zone-USA-05.jpg",
+  "IS-Urban-Zone-USA-06.jpg",
+  "IS-Urban-Zone-USA-07.jpg",
+  "IS-Urban-Zone-USA-08.jpg",
+  "IS-Urban-Zone-USA-09.jpg",
+  "IS-Urban-Zone-USA-10.jpg",
+  "IS-Urban-Zone-USA-11.jpg",
+  "IS-Urban-Zone-USA-12.jpg",
+  "IS-Urban-Zone-USA-13.jpg",
+  "IS-Urban-Zone-W-Cap-01.jpg",
+  "IS-Urban-Zone-W-Cap-02.jpg",
+  "IS-Urban-Zone-W-Cap-03.jpg",
+  "IS-Urban-Zone-W-Cap-04.jpg"
+];
+
 const OWNER = "imd166233-arch";
 const REPO = "is-urban-zone";
 const BRANCH = "main";
@@ -113,50 +316,24 @@ let PRODUCTS = [];
 let cart = [];
 
 function prettyName(filename){
-  return filename.replace(/\.[^/.]+$/,"").replace(/^IS-Urban-Zone-/i,"").replace(/[-_]+/g," ").replace(/\s+/g," ").trim();
+  return filename.replace(/\.[^/.]+$/,"")
+    .replace(/^IS-Urban-Zone-/i,"")
+    .replace(/[-_]+/g," ")
+    .replace(/\s+/g," ")
+    .trim();
 }
 
-function isDropShoulderImage(name){
-  const n = name.toLowerCase();
-  if(!/^is-urban-zone-/i.test(name)) return false;
-  if(!/\.(jpg|jpeg|png|webp)$/i.test(name)) return false;
-  if(n.includes("w-cap") || n.includes("usa") || n.includes("t-shirt") || n.includes("tshirt") || n.includes("tee")) return false;
-  if(n.includes("dropshoulder-01") || n.includes("dropshoulder-02")) return false;
-  return true;
+function loadProducts(){
+  PRODUCTS = DROP_IMAGES.map((filename,i)=>({
+    id:i+1,
+    name:prettyName(filename),
+    category:"dropshoulder",
+    price:PRICE,
+    image:`https://${OWNER}.github.io/${REPO}/${encodeURIComponent(filename).replace(/%2F/g,"/")}`,
+    desc:"Premium Drop Shoulder • Modern men's fashion"
+  }));
+  renderProducts();
 }
-
-async function loadProducts(){
-  try{
-    const all = [];
-    for(let page=1; page<=3; page++){
-      const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/?ref=${BRANCH}&per_page=100&page=${page}`;
-      const res = await fetch(url,{cache:"no-store"});
-      if(!res.ok) throw new Error("GitHub API error");
-      const data = await res.json();
-      if(!Array.isArray(data)) break;
-      all.push(...data);
-      if(data.length < 100) break;
-    }
-
-    const images = all.filter(f => f.type==="file" && isDropShoulderImage(f.name));
-
-    PRODUCTS = images.map((f,i)=>({
-      id:i+1,
-      name:prettyName(f.name),
-      category:"dropshoulder",
-      price:PRICE,
-      image:`https://${OWNER}.github.io/${REPO}/${encodeURIComponent(f.name).replace(/%2F/g,"/")}`,
-      desc:"Premium Drop Shoulder • Modern men's fashion"
-    }));
-
-    renderProducts();
-  }catch(err){
-    console.error(err);
-    document.getElementById("products").innerHTML='<div class="empty">Products could not be loaded. Please refresh the page.</div>';
-    document.getElementById("resultCount").textContent="Unable to load products";
-  }
-}
-
 function renderProducts(){
   const q=document.getElementById("search").value.trim().toLowerCase();
   const s=document.getElementById("sort").value;
