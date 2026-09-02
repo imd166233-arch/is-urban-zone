@@ -216,24 +216,194 @@ h1{font-size:clamp(52px,7vw,92px);line-height:.92;margin:0 0 24px;letter-spacing
 </div>
 
 <script>
-const PRODUCTS = [
-  {
-    id: 1,
-    name: "Dropshoulder 1",
-    category: "dropshoulder",
-    price: 500,
-    image: "IS-Urban-Zone-Dropshoulder-01.jpg"
-  },
-  {
-    id: 2,
-    name: "Dropshoulder 2",
-    category: "dropshoulder",
-    price: 500,
-    image: "IS-Urban-Zone-Dropshoulder-02.jpg"
-  }
-];
-</script>
+<script>
+let PRODUCTS = [];
+let cart = [];
 
+async function loadProducts() {
+  try {
+    const files = [];
+
+    for (let page = 1; page <= 3; page++) {
+      const res = await fetch(
+        `https://api.github.com/repos/imd166233-arch/is-urban-zone/contents/?per_page=100&page=${page}`
+      );
+
+      if (!res.ok) throw new Error("GitHub files load failed");
+
+      const data = await res.json();
+
+      if (!Array.isArray(data)) break;
+
+      files.push(...data);
+
+      if (data.length < 100) break;
+    }
+
+    const images = files
+      .filter(f => f.type === "file")
+      .filter(f => /\.(jpg|jpeg|png|webp)$/i.test(f.name))
+      .filter(f => !/USA|W-Cap/i.test(f.name));
+
+    PRODUCTS = images.map((file, index) => ({
+      id: index + 1,
+      name: file.name
+        .replace(/\.[^/.]+$/, "")
+        .replace(/[-_]+/g, " "),
+      category: "dropshoulder",
+      price: 500,
+      image: file.name,
+      desc: "Premium Drop Shoulder • Modern men's fashion"
+    }));
+
+    renderProducts();
+
+  } catch (error) {
+    console.error(error);
+    document.getElementById("products").innerHTML =
+      '<div class="empty">Products could not be loaded. Please refresh the page.</div>';
+  }
+}
+
+function renderProducts() {
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  const c = document.getElementById('category').value;
+  const s = document.getElementById('sort').value;
+
+  let list = PRODUCTS.filter(p =>
+    (c === 'all' || p.category === c) &&
+    p.name.toLowerCase().includes(q)
+  );
+
+  if (s === 'low') list.sort((a,b) => a.price - b.price);
+  if (s === 'high') list.sort((a,b) => b.price - a.price);
+
+  document.getElementById('resultCount').textContent =
+    `${list.length} product${list.length === 1 ? '' : 's'}`;
+
+  document.getElementById('products').innerHTML = list.length
+    ? list.map(p => `
+      <article class="card">
+        <div class="card-media">
+          <img src="${p.image}" alt="${p.name}" loading="lazy">
+          <span class="badge">Premium</span>
+        </div>
+
+        <div class="card-body">
+          <h3>${p.name}</h3>
+          <p>${p.desc}</p>
+          <div class="price">৳${p.price}</div>
+
+          <div class="card-row">
+            <select class="field" id="size-${p.id}" aria-label="Size">
+              <option>M</option>
+              <option>L</option>
+              <option>XL</option>
+              <option>XXL</option>
+            </select>
+
+            <button class="add" onclick="addCart(${p.id})">
+              ADD TO CART
+            </button>
+          </div>
+        </div>
+      </article>
+    `).join('')
+    : '<div class="empty">No products found.</div>';
+}
+
+function addCart(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  const size = document.getElementById('size-' + id).value;
+
+  cart.push({...p, size});
+  updateCart();
+  openCart();
+}
+
+function removeCart(i) {
+  cart.splice(i, 1);
+  updateCart();
+}
+
+function updateCart() {
+  document.getElementById('count').textContent = cart.length;
+
+  document.getElementById('cartItems').innerHTML = cart.length
+    ? cart.map((x,i) => `
+      <div class="cart-line">
+        <div>
+          <b>${x.name}</b><br>
+          <small style="color:#999">
+            Size: ${x.size} • ৳${x.price}
+          </small>
+        </div>
+        <button class="remove" onclick="removeCart(${i})">
+          Remove
+        </button>
+      </div>
+    `).join('')
+    : '<p style="color:#999">Your cart is empty.</p>';
+
+  document.getElementById('total').textContent =
+    'Total: ৳' + cart.reduce((a,b) => a + b.price, 0);
+}
+
+function openCart() {
+  document.getElementById('cartModal').classList.add('open');
+  updateCart();
+}
+
+function closeCart() {
+  document.getElementById('cartModal').classList.remove('open');
+}
+
+function sendOrder() {
+  if (!cart.length) {
+    alert('Please add a product first.');
+    return;
+  }
+
+  const n = document.getElementById('name').value.trim();
+  const ph = document.getElementById('phone').value.trim();
+  const ad = document.getElementById('address').value.trim();
+  const pay = document.getElementById('payment').value;
+
+  if (!n || !ph || !ad) {
+    alert('Please fill in Name, Phone and Address.');
+    return;
+  }
+
+  const lines = cart.map((x,i) =>
+    `${i+1}. ${x.name} | Size: ${x.size} | ৳${x.price}`
+  ).join('\n');
+
+  const total = cart.reduce((a,b) => a + b.price, 0);
+
+  const message =
+    `IS Urban Zone Order\n\n` +
+    `Name: ${n}\n` +
+    `Phone: ${ph}\n` +
+    `Address: ${ad}\n` +
+    `Payment: ${pay}\n\n` +
+    `Products:\n${lines}\n\n` +
+    `Total: ৳${total}`;
+
+  const whatsapp = '8801626791104';
+
+  window.open(
+    'https://wa.me/' + whatsapp +
+    '?text=' + encodeURIComponent(message),
+    '_blank'
+  );
+}
+
+document.getElementById('search').addEventListener('input', renderProducts);
+document.getElementById('category').addEventListener('change', renderProducts);
+document.getElementById('sort').addEventListener('change', renderProducts);
+
+loadProducts();
+</script>
 let cart = [];
 
 function renderProducts(){
