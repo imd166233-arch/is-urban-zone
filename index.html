@@ -36,6 +36,50 @@ h1,h2,h3{font-family:Georgia,"Times New Roman",serif}h1{font-size:clamp(52px,7vw
 @media(max-width:980px){.products{grid-template-columns:repeat(2,1fr)}.hero-grid,.about-grid{grid-template-columns:1fr}.hero-visual-box{height:540px}}
 @media(max-width:650px){.container{width:min(100% - 24px,1180px)}.nav{height:68px}.navlinks{display:none}.brand span{display:none}.hero{padding-top:35px}h1{font-size:52px}.hero-visual-box{height:430px}.filters{grid-template-columns:1fr}.products{grid-template-columns:1fr 1fr;gap:10px}.card-body{padding:11px}.card-body h3{font-size:17px}.card-body p{font-size:11px}.card-row{grid-template-columns:1fr}.features{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.footer-inner{flex-direction:column;text-align:center}}
 </style>
+
+<style>
+:root{
+  --bg:#080808;--surface:#101010;--surface2:#151515;
+  --text:#f6f3ed;--muted:#96938d;--line:#242424;
+  --accent:#d8b36a;--accent2:#f3d9a1;
+}
+body{font-family:Inter,Arial,sans-serif;letter-spacing:.1px}
+.topbar{padding:9px 14px;font-size:10px;letter-spacing:2.8px}
+.header{background:rgba(8,8,8,.94)}
+.nav{height:78px}
+.brand{letter-spacing:2.5px}
+.brand-mark{box-shadow:0 0 25px rgba(216,179,106,.08)}
+.hero{padding:72px 0 92px}
+.hero-copy p{font-size:15px}
+.hero-actions .btn{border-radius:4px;letter-spacing:.7px}
+.hero-visual-box{border-radius:2px;box-shadow:inset 0 0 80px rgba(0,0,0,.5)}
+.section{padding:88px 0}
+.section-head h2{letter-spacing:-1px}
+.filters{grid-template-columns:1fr 220px;max-width:900px}
+.field{border-radius:4px;background:#0d0d0d}
+.products{grid-template-columns:repeat(4,1fr);gap:20px}
+.card{border-radius:2px;background:#0d0d0d;border-color:#202020}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.card-media{aspect-ratio:4/5;background:#111}
+.card-media img{transition:transform .5s ease}
+.card-body{padding:16px}
+.product-label{font-size:10px;letter-spacing:2px;color:#aaa;margin:2px 0 0;text-transform:uppercase}
+.price{font-size:19px;margin:12px 0;color:var(--accent2)}
+.card-row{grid-template-columns:88px 1fr}
+.add{border-radius:3px;letter-spacing:.7px}
+.serial{font-weight:800;letter-spacing:1.5px}
+.badge{display:none}
+.contact{border-radius:2px}
+.btn{border-radius:4px}
+.modal-box{border-radius:3px}
+@media(max-width:980px){.products{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){
+  .products{grid-template-columns:repeat(2,1fr);gap:12px}
+  .filters{grid-template-columns:1fr}
+  .hero{padding:48px 0 60px}
+}
+</style>
+
 </head>
 <body>
 <div class="topbar">Premium Drop Shoulder Collection • IS Urban Zone</div>
@@ -326,7 +370,7 @@ function prettyName(filename){
 function loadProducts(){
   PRODUCTS = DROP_IMAGES.map((filename,i)=>({
     id:i+1,
-    name:prettyName(filename),
+    name:"",
     category:"dropshoulder",
     price:PRICE,
     image:`https://${OWNER}.github.io/${REPO}/${encodeURIComponent(filename).replace(/%2F/g,"/")}`,
@@ -346,8 +390,7 @@ function renderProducts(){
     <article class="card">
       <div class="card-media"><img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('img-error')"><span class="badge">Premium</span><span class="serial">#${String(p.id).padStart(3,"0")}</span></div>
       <div class="card-body">
-        <h3>${p.name}</h3>
-        <p>${p.desc}</p>
+        <div class="product-label">DROP SHOULDER</div>
         <div class="price">৳${p.price}</div>
         <div class="card-row">
           <select class="field" id="size-${p.id}" aria-label="Size"><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
