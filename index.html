@@ -468,5 +468,36 @@ loadProducts();
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCart();});
 document.getElementById("cartModal").addEventListener("click",e=>{if(e.target.id==="cartModal")closeCart();});
 </script>
+
+<script type="module">
+import { db } from "./firebase-config.js";
+import { collection, getDocs } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+// If the admin has published products to Firestore, show those products.
+// Otherwise preserve the existing GitHub-hosted catalog as a fallback.
+try {
+  const snapshot = await getDocs(collection(db, "products"));
+  if (!snapshot.empty) {
+    PRODUCTS = snapshot.docs.map((item, index) => {
+      const data = item.data();
+      return {
+        id: data.id ?? index + 1,
+        firestoreId: item.id,
+        name: data.name || "",
+        category: data.category || "dropshoulder",
+        price: Number(data.price ?? 500),
+        image: data.image || "",
+        desc: data.description || "Premium Drop Shoulder • Modern men's fashion"
+      };
+    }).filter(product => product.image);
+    renderProducts();
+    document.getElementById("resultCount").textContent =
+      PRODUCTS.length + " products";
+  }
+} catch (error) {
+  console.error("Could not load Firestore catalog; showing existing catalog.", error);
+}
+</script>
+
 </body>
 </html>
