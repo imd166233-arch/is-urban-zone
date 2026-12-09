@@ -162,7 +162,7 @@ body{font-family:Inter,Arial,sans-serif;letter-spacing:.1px}
 </div>
 <select id="delivery" class="field" style="display:none"><option value="70">Dhaka City</option><option value="130">Outside Dhaka</option></select>
 <div class="checkout-note">Product price and delivery charge are shown separately. Delivery: Dhaka ৳70 • Outside Dhaka ৳130.</div>
-<button class="btn btn-primary" onclick="sendOrder()">SEND ORDER VIA WHATSAPP</button>
+<button class="btn btn-primary" onclick="sendOrder()">PLACE ORDER</button>
 </div>
 </div>
 </div>
@@ -460,24 +460,28 @@ async function sendOrder(){
   const delivery=Number(document.getElementById("delivery").value||70);
   const deliveryText=delivery===70 ? "Dhaka City" : "Outside Dhaka";
   if(!n||!ph||!ad){alert("Please fill in Name, Phone and Address.");return;}
-  const lines=cart.map((x,i)=>`${i+1}. Product #${String(x.id).padStart(3,"0")} | Size: ${x.size} | ৳${x.price}`).join("\n");
+  const button=document.querySelector('button[onclick="sendOrder()"]');
+  if(button){button.disabled=true;button.textContent="PLACING ORDER...";}
   const subtotal=cart.reduce((a,b)=>a+b.price,0);
   const total=subtotal+delivery;
-  const message=`IS Urban Zone Order\n\nName: ${n}\nPhone: ${ph}\nAddress: ${ad}\nPayment: ${pay}\nDelivery: ${deliveryText} | ৳${delivery}\n\nProducts:\n${lines}\n\nSubtotal: ৳${subtotal}\nDelivery: ৳${delivery}\nTotal: ৳${total}`;
-  const whatsapp="8801626791104";
-  const popup=window.open("about:blank","_blank");
-  if(!popup){alert("Please allow pop-ups for this website, then try again.");return;}
   try{
-    if(typeof window.saveOrderToFirestore!=="function")throw new Error("Order saving is not ready. Please refresh and try again.");
-    await window.saveOrderToFirestore({
+    if(typeof window.saveOrderToFirestore!=="function")throw new Error("Order service is not ready. Please refresh and try again.");
+    const orderId=await window.saveOrderToFirestore({
       name:n,phone:ph,address:ad,payment:pay,deliveryArea:deliveryText,
       deliveryCharge:delivery,items:cart.map(x=>({productId:x.id,name:x.name||("Product #"+x.id),size:x.size,price:x.price})),
       subtotal,total,status:"Pending",createdAt:new Date().toISOString()
     });
-    popup.location.href="https://wa.me/"+whatsapp+"?text="+encodeURIComponent(message);
+    cart=[];
+    updateCart();
+    document.getElementById("name").value="";
+    document.getElementById("phone").value="";
+    document.getElementById("address").value="";
+    closeCart();
+    alert("Your order has been placed successfully! Order ID: "+orderId+"\nWe will contact you soon.");
   }catch(error){
-    popup.close();
-    alert("Order could not be saved. WhatsApp was not opened. Please try again.\n\n"+(error.message||error));
+    alert("Order could not be placed. Please try again.\n\n"+(error.message||error));
+  }finally{
+    if(button){button.disabled=false;button.textContent="PLACE ORDER";}
   }
 }
 
