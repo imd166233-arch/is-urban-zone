@@ -30,9 +30,29 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;bor
 .order-info div{background:#202020;padding:12px;border-radius:7px;overflow-wrap:anywhere}
 .order-info small{display:block;color:var(--muted);margin-bottom:5px}
 </style>
-</head>
+<style id="admin-dashboard-refresh">
+:root{color-scheme:light;--bg:#f4f5f7;--panel:#fff;--line:#e7e9ee;--gold:#b58a45;--muted:#77808d}
+body{background:var(--bg);color:#26313f;font-family:Arial,sans-serif}
+.admin-topbar{height:70px;padding:0 28px;background:#343e49;color:#fff;border:0;position:sticky;top:0;z-index:30;box-shadow:0 2px 10px #17212b18}
+.admin-topbar strong{font-family:Georgia,serif;color:#e4c88f;letter-spacing:1.5px;font-size:20px}.admin-topbar span{font-size:12px;letter-spacing:2px;color:#d8dee6}
+main{width:min(1500px,96%);margin:22px auto}.panel{background:#fff;border:1px solid #e8ebf0;border-radius:8px;padding:22px;box-shadow:0 3px 14px #25344908;margin-bottom:18px}
+h1,h2,h3{font-family:Arial,sans-serif;color:#26313f}h1{font-size:25px;margin:0 0 7px}h2{font-size:19px}
+.admin-welcome{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.admin-welcome #status{flex-basis:100%;padding:0}
+.admin-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px;align-items:start}
+.admin-sidebar{background:#fff;border:1px solid #e8ebf0;border-radius:8px;min-height:calc(100vh - 150px);position:sticky;top:88px;padding:18px 12px}
+.sidebar-label{font-size:11px;letter-spacing:1.5px;color:#9aa3af;font-weight:700;padding:8px 12px 14px}
+.tabs{display:flex;flex-direction:column;gap:5px;margin:0}.tabs button{width:100%;text-align:left;margin:0;background:transparent;color:#647184;border-radius:6px;padding:14px 13px;font-size:14px;font-weight:500}
+.tabs button:hover{background:#f5f6f8;color:#253448}.tabs button.active{background:#edf4f5;color:#008c9b;outline:0;font-weight:700}
+.sidebar-note{border-top:1px solid #edf0f3;margin:24px 8px 0;padding:18px 5px 5px;color:#394554;font-weight:700;font-size:12px;letter-spacing:1px;line-height:1.8}.sidebar-note span{font-weight:400;letter-spacing:0;color:#8b95a2}
+.admin-content{min-width:0}input,select,textarea{background:#fff;color:#293544;border:1px solid #dce1e7;border-radius:5px}
+button{background:#008e9c;color:#fff;border-radius:5px}button.secondary{background:#f2f4f6;color:#485566;border:1px solid #dfe4e9}
+.stat-card,.finance-card{background:#fff;border:1px solid #edf0f3;border-radius:7px}.stat-card strong,.finance-card strong{color:#293c52}.stat-card small,.finance-card small{color:#84909d}
+td,th{border-bottom:1px solid #edf0f3;color:#4d5968}th{background:#f7f8fa;color:#364353}.order-modal-card{background:#fff;color:#26313f;border-color:#e1e5eb}
+.order-info div{background:#f5f7f9}.order-item{border-color:#edf0f3}#status{color:#087f8c}
+@media(max-width:800px){main{width:94%;margin:14px auto}.admin-layout{grid-template-columns:1fr;gap:12px}.admin-sidebar{position:static;min-height:0;padding:10px}.tabs{flex-direction:row;overflow:auto;gap:5px}.tabs button{white-space:nowrap;width:auto;padding:11px 13px}.sidebar-label,.sidebar-note{display:none}.admin-topbar{padding:0 16px}.admin-content{min-width:0}}
+</style></head>
 <body>
-<header><strong>IS URBAN ZONE</strong><span>ADMIN PANEL</span></header>
+<header class="admin-topbar"><strong>IS URBAN ZONE</strong><span>STORE MANAGEMENT</span></header>
 <main>
 <section id="login" class="panel">
 <h1>Admin Login</h1><p class="muted">Sign in with your authorized administrator email.</p>
@@ -41,15 +61,12 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;bor
 <button id="loginBtn">Sign in</button><div id="loginStatus" class="muted"></div>
 </section>
 <section id="dashboard" class="hidden">
-<div class="panel"><h1>Dashboard</h1><p id="welcome" class="muted"></p><button class="secondary" id="logoutBtn">Sign out</button><div id="status"></div></div>
+<div class="panel admin-welcome"><div><h1>Dashboard</h1><p id="welcome" class="muted"></p></div><button class="secondary" id="logoutBtn">Sign out</button><div id="status"></div></div><div class="admin-layout"><aside class="admin-sidebar"><div class="sidebar-label">STORE MENU</div><nav class="tabs"><button data-tab="overview" class="active">Dashboard</button><button data-tab="products">Products</button><button data-tab="collections">Categories</button><button data-tab="orders">Orders</button><button data-tab="settings">Site Settings</button></nav><div class="sidebar-note">IS URBAN ZONE<br><span>Admin Workspace</span></div></aside><div class="admin-content">
 
-<section class="panel" id="salesDashboard"><h2>Sales Overview</h2><p class="muted">All-time store performance. Sales revenue counts Delivered orders only.</p><div class="stat-grid"><div class="stat-card"><small>Total Orders</small><strong id="statOrders">—</strong></div><div class="stat-card"><small>Total Products</small><strong id="statProducts">—</strong></div><div class="stat-card"><small>Pending Orders</small><strong id="statPending">—</strong></div><div class="stat-card"><small>Delivered Orders</small><strong id="statDelivered">—</strong></div><div class="stat-card"><small>Delivered Sales</small><strong id="statSales">৳—</strong></div><div class="stat-card"><small>Total Order Value</small><strong id="statOrderValue">৳—</strong></div></div><button class="secondary" id="refreshDashboard">Refresh Dashboard</button></section>
+<div id="overview" class="tab"><section class="panel" id="salesDashboard"><h2>Sales Overview</h2><p class="muted">All-time store performance. Sales revenue counts Delivered orders only.</p><div class="stat-grid"><div class="stat-card"><small>Total Orders</small><strong id="statOrders">—</strong></div><div class="stat-card"><small>Total Products</small><strong id="statProducts">—</strong></div><div class="stat-card"><small>Pending Orders</small><strong id="statPending">—</strong></div><div class="stat-card"><small>Delivered Orders</small><strong id="statDelivered">—</strong></div><div class="stat-card"><small>Delivered Sales</small><strong id="statSales">৳—</strong></div><div class="stat-card"><small>Total Order Value</small><strong id="statOrderValue">৳—</strong></div></div><button class="secondary" id="refreshDashboard">Refresh Dashboard</button></section>
 
 <section class="panel" id="financePanel"><h2>Business Balance</h2><p class="muted">Delivered order totals are counted as received income. Add your business expenses to calculate the estimated remaining balance.</p><div class="finance-grid"><div class="finance-card"><small>Delivered Income</small><strong id="financeIncome">৳0</strong></div><div class="finance-card"><small>Total Expenses</small><strong id="financeExpenses">৳0</strong></div><div class="finance-card"><small>Current Balance</small><strong id="financeBalance">৳0</strong></div></div><h3>Add Business Expense</h3><div class="expense-form"><div><label for="expenseNote">Expense details</label><input id="expenseNote" placeholder="e.g. Product purchase, packaging, ads"></div><div><label for="expenseAmount">Amount (৳)</label><input id="expenseAmount" type="number" min="1" step="1" placeholder="500"></div><div><button id="addExpense">Add Expense</button></div></div><h3>Expense History</h3><div style="overflow:auto"><table><thead><tr><th>Date</th><th>Details</th><th>Amount</th><th>Action</th></tr></thead><tbody id="expenseRows"></tbody></table></div><p class="muted" id="financeNote">This is a manual business ledger, not a live bank/mobile-wallet balance.</p></section>
 <section class="panel" id="profitReport"><h2>Profit Report</h2><p class="muted">Delivered orders are grouped by order date. Add product purchases, packaging, ads and other costs in Business Expenses for a more complete estimate.</p><div style="max-width:260px"><label for="profitPeriod">Report period</label><select id="profitPeriod"><option value="all">All Time</option><option value="thisMonth">This Month</option><option value="lastMonth">Last Month</option></select></div><div class="finance-grid"><div class="finance-card"><small>Delivered Orders</small><strong id="profitOrders">0</strong></div><div class="finance-card"><small>Delivered Sales</small><strong id="profitIncome">৳0</strong></div><div class="finance-card"><small>Recorded Expenses</small><strong id="profitExpenses">৳0</strong></div><div class="finance-card"><small>Net After Expenses</small><strong id="profitNet">৳0</strong></div></div><p class="muted" id="profitPeriodNote">All-time report.</p></section>
-<nav class="tabs">
-<button data-tab="products" class="active">Products</button><button data-tab="collections">Collections</button><button data-tab="orders">Orders</button><button data-tab="settings">Settings</button>
-</nav>
 <section id="products" class="panel tab">
 <h2>Products</h2>
 <p class="muted">Product images currently use public image URLs from your GitHub repository. This avoids paid Firebase Storage.</p>
@@ -68,6 +85,7 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;bor
 <section id="orders" class="panel tab hidden"><h2>Orders</h2><p class="muted">Website orders appear here. Search by order ID, customer, phone or product, and filter by status.</p><div class="grid" style="margin:12px 0"><div><label for="orderSearch">Search orders</label><input id="orderSearch" type="search" placeholder="Order ID, customer, phone or product"></div><div><label for="orderStatusFilter">Filter by status</label><select id="orderStatusFilter"><option value="all">All statuses</option><option>Pending</option><option>Confirmed</option><option>Processing</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option></select></div></div><p class="muted" id="orderResultCount"></p><div style="overflow:auto"><table><thead><tr><th>Order</th><th>Customer</th><th>Phone</th><th>Products</th><th>Total</th><th>Status</th><th>Details</th></tr></thead><tbody id="orderRows"></tbody></table></div></section>
 <div id="orderDetailModal" class="order-modal hidden"><div class="order-modal-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 style="margin:0">Order Details</h2><button class="secondary" id="closeOrderDetail">Close</button></div><div id="orderDetailContent"></div><div class="order-actions"><button id="confirmOrderBtn">Confirm Order</button><button class="secondary" id="closeOrderDetailBottom">Close</button></div></div></div>
 <section id="settings" class="panel tab hidden"><h2>Store settings</h2><div class="grid"><div><label>Product price default (৳)</label><input id="sPrice" type="number" value="500"></div><div><label>Dhaka delivery (৳)</label><input id="sDhaka" type="number" value="70"></div><div><label>Outside Dhaka delivery (৳)</label><input id="sOutside" type="number" value="130"></div><div><label>WhatsApp number (country code, no +)</label><input id="sWhatsapp" value="8801626791104"></div></div><button id="saveSettings">Save settings</button></section>
+</div></div>
 </section>
 </main>
 <script type="module">
