@@ -122,7 +122,7 @@ body{font-family:Inter,Arial,sans-serif;letter-spacing:.1px}
 
 <section class="section" id="shop">
 <div class="container">
-<div class="section-head"><div><div class="eyebrow">The collection</div><h2>Shop the drop</h2></div><p><span id="resultCount">Loading products...</span> • 200 total items</p></div>
+<div class="section-head"><div><div class="eyebrow">The collection</div><h2>Shop the drop</h2></div><p><span id="resultCount">Loading products...</span> • <span id="totalItems">0</span> total items</p></div>
 <div class="filters">
 <input id="search" class="field" placeholder="Search products..." oninput="renderProducts()">
 <select id="categoryFilter" class="field" onchange="renderProducts()"><option value="all">All categories</option></select>
@@ -406,6 +406,7 @@ function renderProducts(){
   if(s==="featured") list.sort((a,b)=>a.id-b.id); if(s==="low") list.sort((a,b)=>a.price-b.price);
   if(s==="high") list.sort((a,b)=>b.price-a.price);
   document.getElementById("resultCount").textContent=`${list.length} product${list.length===1?"":"s"}`;
+  const totalItems=document.getElementById("totalItems"); if(totalItems) totalItems.textContent=PRODUCTS.length;
 
   document.getElementById("products").innerHTML=list.length ? list.map(p=>`
     <article class="card">
@@ -518,7 +519,22 @@ try {
         desc: data.description || "Premium fashion"
       };
     }).filter(product => product.image);
-    PRODUCTS = cloudProducts.some(product => product.legacy) ? cloudProducts : [...PRODUCTS, ...cloudProducts];
+    // Remove duplicate product records that point to the same image in the same category.
+    // Prefer a regular admin-managed product over an imported legacy copy.
+    const uniqueCloud = new Map();
+    cloudProducts.forEach(product => {
+      const imagePath = String(product.image || "").split("?")[0];
+      let imageKey = imagePath;
+      try { imageKey = decodeURIComponent(imagePath).split("/").pop().toLowerCase(); }
+      catch { imageKey = imagePath.split("/").pop().toLowerCase(); }
+      const key = normalizeCategory(product.category) + "|" + imageKey;
+      const previous = uniqueCloud.get(key);
+      if (!previous || (previous.legacy && !product.legacy)) uniqueCloud.set(key, product);
+    });
+    const deduplicatedCloudProducts = Array.from(uniqueCloud.values());
+    PRODUCTS = cloudProducts.some(product => product.legacy)
+      ? deduplicatedCloudProducts
+      : [...PRODUCTS, ...deduplicatedCloudProducts];
   }
   renderProducts();
 } catch (error) {
