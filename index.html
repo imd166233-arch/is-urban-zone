@@ -601,7 +601,7 @@ function renderProducts(){
 
   document.getElementById("products").innerHTML=list.length ? list.map(p=>`
     <article class="card">
-      <div class="card-media"><img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('img-error')"><span class="badge">Premium</span><span class="serial">#${String(p.id).padStart(3,"0")}</span></div>
+      <div class="card-media"><img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('img-error')"><span class="badge">Premium</span></div>
       <div class="card-body">
         <div class="product-label">${String(p.category||"dropshoulder").replace(/[-_]/g," ").toUpperCase()}</div>
         <div class="price">৳${p.price}</div>
