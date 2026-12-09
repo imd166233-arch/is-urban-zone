@@ -488,7 +488,7 @@ try {
   // even if the collection ID/slug was entered with a different spelling.
   const dropCollection = collectionSnapshot.docs.find(d => {
     const name = String(d.data().name || d.id).toLowerCase().replace(/[^a-z]/g, "");
-    return name === "dropsholder" || name === "dropshoulder" || name === "dropshoulder";
+    return name.includes("dropsholder") || name.includes("dropshoulder");
   });
   const legacyCategoryId = dropCollection ? dropCollection.id : "dropshoulder";
   PRODUCTS.forEach(product => {
