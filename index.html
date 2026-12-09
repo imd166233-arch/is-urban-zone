@@ -451,7 +451,7 @@ function setDelivery(amount){document.getElementById("delivery").value=String(am
 function openCart(){document.getElementById("cartModal").classList.add("open");updateCart();}
 function closeCart(){document.getElementById("cartModal").classList.remove("open");}
 
-function sendOrder(){
+async function sendOrder(){
   if(!cart.length){alert("Please add a product first.");return;}
   const n=document.getElementById("name").value.trim();
   const ph=document.getElementById("phone").value.trim();
@@ -465,7 +465,20 @@ function sendOrder(){
   const total=subtotal+delivery;
   const message=`IS Urban Zone Order\n\nName: ${n}\nPhone: ${ph}\nAddress: ${ad}\nPayment: ${pay}\nDelivery: ${deliveryText} | ৳${delivery}\n\nProducts:\n${lines}\n\nSubtotal: ৳${subtotal}\nDelivery: ৳${delivery}\nTotal: ৳${total}`;
   const whatsapp="8801626791104";
-  window.open("https://wa.me/"+whatsapp+"?text="+encodeURIComponent(message),"_blank");
+  const popup=window.open("about:blank","_blank");
+  if(!popup){alert("Please allow pop-ups for this website, then try again.");return;}
+  try{
+    if(typeof window.saveOrderToFirestore!=="function")throw new Error("Order saving is not ready. Please refresh and try again.");
+    await window.saveOrderToFirestore({
+      name:n,phone:ph,address:ad,payment:pay,deliveryArea:deliveryText,
+      deliveryCharge:delivery,items:cart.map(x=>({productId:x.id,name:x.name||("Product #"+x.id),size:x.size,price:x.price})),
+      subtotal,total,status:"Pending",createdAt:new Date().toISOString()
+    });
+    popup.location.href="https://wa.me/"+whatsapp+"?text="+encodeURIComponent(message);
+  }catch(error){
+    popup.close();
+    alert("Order could not be saved. WhatsApp was not opened. Please try again.\n\n"+(error.message||error));
+  }
 }
 
 loadProducts();
@@ -475,7 +488,11 @@ document.getElementById("cartModal").addEventListener("click",e=>{if(e.target.id
 
 <script type="module">
 import { db } from "./firebase-config.js";
-import { collection, getDocs } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { collection, getDocs, addDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+window.saveOrderToFirestore = async orderData => {
+  const saved = await addDoc(collection(db, "orders"), orderData);
+  return saved.id;
+};
 try {
   const [snapshot, collectionSnapshot] = await Promise.all([
     getDocs(collection(db, "products")),
