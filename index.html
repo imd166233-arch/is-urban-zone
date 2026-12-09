@@ -119,6 +119,42 @@ body{font-family:Inter,Arial,sans-serif;letter-spacing:.1px}
 .feature{border-radius:8px}.contact{background:radial-gradient(ellipse at 100% 0%,rgba(216,179,106,.13),transparent 55%),#101010;border-radius:12px}
 @media(max-width:980px){.hero-grid{gap:32px}.hero-visual-box{height:500px}}
 @media(max-width:650px){.topbar{font-size:9px;letter-spacing:.5px}.nav{height:68px}.hero{padding:42px 0 54px}.hero-grid{gap:28px}.hero-copy h1{font-size:58px;letter-spacing:-2.5px}.hero-visual-box{height:420px}.hero-image-caption{left:18px;bottom:22px}.hero-tag{font-size:9px;padding:10px}.section{padding:60px 0}}
+</style><style>
+:root{--bg:#f5f1e9;--surface:#fffdf9;--surface2:#eee8de;--text:#211f1b;--muted:#777168;--line:#ded7ca;--accent:#b58a4b;--accent2:#8b6835}
+html,body{background:var(--bg);color:var(--text)}body:before{display:none}
+.topbar{background:#e7dfd2;color:#514632;border-color:#d6ccbd}
+.header{background:rgba(250,248,243,.95);border-color:#e3ddd2}
+.brand-mark{background:#25231f;color:#f7ead4;border-color:#25231f}
+.navlinks{color:#514d46}.navlinks a:hover{color:#9a7138}
+.icon-btn{color:#25231f;border-color:#d4ccbf}.cart-btn{background:#24221e;color:#fff;border-color:#24221e}
+.single-fashion-banner{padding:30px 0 48px;background:linear-gradient(180deg,#f5f1e9,#eee7dc)}
+.fashion-banner{height:570px;position:relative;overflow:hidden;border-radius:5px;background:#e8ddcd;isolation:isolate}
+.fashion-model{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;z-index:-2}
+.fashion-banner:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(248,243,234,.97) 0%,rgba(248,243,234,.91) 34%,rgba(248,243,234,.28) 60%,rgba(248,243,234,0) 100%)}
+.fashion-copy{position:absolute;left:7%;top:50%;transform:translateY(-50%);width:min(490px,48%);z-index:1}
+.fashion-copy .eyebrow{color:#98713d;font-weight:800;letter-spacing:2.5px}
+.fashion-copy h1{font-size:clamp(56px,7vw,88px);color:#24211c;letter-spacing:-3px;line-height:.92;margin:0 0 20px}
+.fashion-copy h1 em{font-weight:400;color:#a47b43}
+.fashion-copy p{color:#5e584e;line-height:1.8;font-size:15px;max-width:430px}
+.fashion-copy .btn-primary{background:#28251f;color:#fff;border-color:#28251f}
+.fashion-copy .btn-ghost{color:#28251f;border-color:#aaa08f}
+.fashion-note{margin-top:27px;color:#776b58;font-size:9px;letter-spacing:2px;font-weight:800}
+.fashion-index{position:absolute;right:22px;top:22px;color:#fff;font-size:10px;letter-spacing:3px;text-shadow:0 1px 8px #555}
+.section{background:var(--bg)}.field{background:#fffdf9;color:#29251f;border-color:#d8d0c4}
+.card{background:#fffdf9;border-color:#e1dbd1;box-shadow:0 8px 24px rgba(70,55,34,.06)}
+.card:hover{border-color:#bda477;box-shadow:0 14px 30px rgba(70,55,34,.11)}
+.card-media{background:#eee8de}.card-body p{color:#777168}.price{color:#946d35}
+.add{background:#28251f;color:#fff}.add:hover{background:#a77c43}
+.about{background:#ebe5da;border-color:#ddd4c6}.about-logo{background:#28251f;border-color:#28251f;color:#f4e8d4}
+.feature{background:#f8f5ef;border-color:#ded6c9}.feature b{color:#8e6937}.feature span{color:#756f65}
+.contact{background:linear-gradient(120deg,#eee5d6,#faf7f0);border-color:#d8cbb8}.contact p{color:#6e675c}
+.footer{background:#eee8de;color:#6c665d;border-color:#ddd5c9}
+.modal{background:rgba(37,32,25,.55)}.modal-box{background:#fffdf9;color:#24211c;border-color:#d2c3aa}
+.close{color:#24211c}.cart-line{border-color:#e4ddd2}.remove{color:#a34c43}.total{color:#8b6835}
+.summary-row{color:#70695f}.summary-row.final{color:#8b6835}
+.delivery-option{background:#fff;border-color:#ddd4c8}.delivery-option strong{color:#302b24}.delivery-option span{color:#81796e}
+.checkout-note,.note{color:#777168}
+@media(max-width:700px){.single-fashion-banner{padding:16px 0 30px}.fashion-banner{height:590px}.fashion-model{object-position:63% center}.fashion-banner:after{background:linear-gradient(180deg,rgba(248,243,234,.96) 0%,rgba(248,243,234,.88) 36%,rgba(248,243,234,.05) 75%)}.fashion-copy{left:7%;top:7%;transform:none;width:86%}.fashion-copy h1{font-size:54px}.fashion-copy p{max-width:330px;font-size:13px}.fashion-note{font-size:8px;margin-top:18px}.fashion-index{color:#6b6256;text-shadow:none}}
 </style></head>
 <body>
 <div class="topbar">Cash on Delivery Available &nbsp; • &nbsp; Dhaka Delivery ৳70 &nbsp; • &nbsp; Outside Dhaka ৳130</div>
@@ -132,19 +168,9 @@ body{font-family:Inter,Arial,sans-serif;letter-spacing:.1px}
 </header>
 
 <main id="home">
-<section class="hero">
-<div class="container hero-grid">
-<div class="hero-copy">
-<div class="eyebrow">IS Urban Zone • Exclusivity</div>
-<h1>Style that<br>speaks.</h1>
-<p>Upgrade your everyday look with standout drop shoulder designs. Find your style, choose your size and order easily from IS Urban Zone.</p>
-<div class="hero-actions"><a class="btn btn-primary" href="#shop">SHOP COLLECTION</a><a class="btn btn-ghost" href="#about">ABOUT BRAND</a></div>
-</div>
-<div class="hero-visual"><div class="hero-visual-box"><img class="hero-product-image" src="https://imd166233-arch.github.io/is-urban-zone/IS-Urban-Zone-Adidas-01.jpg" alt="IS Urban Zone premium drop shoulder collection" onerror="this.style.display='none';this.parentElement.classList.add('hero-image-fallback')"><div class="hero-image-shade"></div><div class="hero-image-caption"><span>THE EVERYDAY EDIT</span><strong>Made to stand out.</strong></div><div class="hero-side-label">IS / URBAN ZONE</div></div><div class="hero-tag">Premium Drop Shoulder • ৳500</div></div>
-</div>
-</section>
+<section class="hero single-fashion-banner" id="home"><div class="container"><div class="fashion-banner"><img class="fashion-model" src="https://images.unsplash.com/photo-1795436752704-a2ba0d53d91d?auto=format&fit=crop&w=1800&q=85" alt="Male fashion model in an oversized beige T-shirt" fetchpriority="high"><div class="fashion-copy"><div class="eyebrow">IS URBAN ZONE · NEW SEASON</div><h1>Wear your<br><em>own style.</em></h1><p>Discover everyday streetwear with a confident fit. Explore our Drop Shoulder collection and find your look.</p><div class="hero-actions"><a class="btn btn-primary" href="#shop">SHOP COLLECTION</a><a class="btn btn-ghost" href="#about">DISCOVER THE BRAND</a></div><div class="fashion-note">PREMIUM DROP SHOULDER · CASH ON DELIVERY</div></div><div class="fashion-index">IS / 001</div></div></div></section>
 
-<div class="strip"><span>PREMIUM DROP SHOULDER</span><span>MODERN MEN'S FASHION</span><span>IS URBAN ZONE</span><span>QUALITY • STYLE • COMFORT</span></div>
+
 
 <section class="section" id="shop">
 <div class="container">
