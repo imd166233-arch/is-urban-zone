@@ -42,6 +42,7 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;bor
 </div>
 <input id="pId" type="hidden"><button id="saveProduct">Save product</button><button class="secondary" id="clearProduct">Clear</button>
 <div style="overflow:auto;margin-top:16px"><table><thead><tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead><tbody id="productRows"></tbody></table></div>
+<div class="panel" style="padding:14px;margin-top:16px"><strong>Duplicate product cleanup</strong><p class="muted">Find products with the same category and image. Review the list first; nothing is deleted until you confirm.</p><button id="findDuplicates" class="secondary">Find duplicate products</button> <button id="deleteDuplicates" disabled>Delete duplicate copies</button><div id="duplicatePreview" class="muted" style="white-space:pre-wrap;margin-top:10px"></div></div>
 </section>
 <section id="collections" class="panel tab hidden"><h2>Collections</h2><div class="grid"><input id="cName" placeholder="Collection name"><input id="cSlug" placeholder="Collection ID / slug"></div><button id="addCollection">Add collection</button><div id="collectionRows"></div></section>
 <section id="orders" class="panel tab hidden"><h2>Orders</h2><p class="muted">Orders submitted from the storefront will appear here after the checkout is connected to Firestore.</p><div style="overflow:auto"><table><thead><tr><th>Order</th><th>Customer</th><th>Phone</th><th>Status</th><th>Details</th></tr></thead><tbody id="orderRows"></tbody></table></div></section>
@@ -307,6 +308,66 @@ $("setDropsholderStock").onclick=async()=>{
   await loadProducts();status(matching.length+" Dropsholder products stock set to 1000.");
  }catch(e){status("Stock update failed: "+e.message);}finally{btn.disabled=false;}
 };
+
+let duplicateGroups=[];
+function duplicateImageKey(image){
+ if(typeof image!=="string"||!image.trim())return "";
+ const value=image.trim();
+ if(value.startsWith("data:"))return value;
+ try{
+  const url=new URL(value);
+  const filename=decodeURIComponent(url.pathname.split("/").pop()||"").toLowerCase();
+  return filename||url.href.toLowerCase();
+ }catch(e){return value.toLowerCase()}
+}
+function findDuplicateGroups(){
+ const groups=new Map();
+ productsCache.forEach(p=>{
+  const imageKey=duplicateImageKey(p.image);
+  if(!imageKey)return;
+  const key=String(p.category||"").trim().toLowerCase()+"|"+imageKey;
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(p);
+ });
+ return [...groups.values()].filter(group=>group.length>1).map(group=>{
+  group.sort((a,b)=>{
+   if(!!a.legacy!==!!b.legacy)return a.legacy?1:-1;
+   return String(a.createdAt||"").localeCompare(String(b.createdAt||""));
+  });
+  return {keep:group[0],remove:group.slice(1)};
+ });
+}
+$("findDuplicates").onclick=async()=>{
+ const btn=$("findDuplicates");btn.disabled=true;$("deleteDuplicates").disabled=true;
+ try{
+  await loadProducts();
+  duplicateGroups=findDuplicateGroups();
+  const extraCount=duplicateGroups.reduce((n,g)=>n+g.remove.length,0);
+  if(!extraCount){$("duplicatePreview").textContent="No duplicate products found. No changes made.";status("Duplicate scan complete: no duplicates found.");return}
+  $("duplicatePreview").textContent="Found "+duplicateGroups.length+" duplicate groups and "+extraCount+" extra product copies.\n\n"+duplicateGroups.map((g,i)=>(i+1)+". Keep: "+(g.keep.name||g.keep.id)+" ["+g.keep.id+"]\n   Remove: "+g.remove.map(p=>(p.name||p.id)+" ["+p.id+"]").join(", ")).join("\n\n")+"\n\nOnly the listed extra copies will be deleted if you confirm.";
+  $("deleteDuplicates").disabled=false;
+  status("Duplicate scan complete. Review the list before deleting.");
+ }catch(e){$("duplicatePreview").textContent="Scan failed: "+e.message;status("Duplicate scan failed: "+e.message)}
+ finally{btn.disabled=false}
+};
+$("deleteDuplicates").onclick=async()=>{
+ const ids=duplicateGroups.flatMap(g=>g.remove.map(p=>p.id));
+ if(!ids.length)return;
+ if(!confirm("Permanently delete "+ids.length+" duplicate product copies? The kept products will remain. This cannot be undone."))return;
+ const btn=$("deleteDuplicates");btn.disabled=true;
+ try{
+  for(let start=0;start<ids.length;start+=450){
+   const batch=writeBatch(db);
+   ids.slice(start,start+450).forEach(id=>batch.delete(doc(db,"products",id)));
+   await batch.commit();
+  }
+  duplicateGroups=[];await loadProducts();
+  $("duplicatePreview").textContent="Cleanup complete. Deleted "+ids.length+" duplicate copies. Kept products remain unchanged.";
+  status("Deleted "+ids.length+" duplicate product copies.");
+ }catch(e){status("Duplicate cleanup stopped: "+e.message);$("duplicatePreview").textContent="Some batches may have completed before the error. Run Find duplicate products again to check remaining duplicates."}
+ finally{btn.disabled=true}
+};
+
 async function loadProducts(){const snap=await getDocs(collection(db,"products"));productsCache=snap.docs.map(d=>({id:d.id,...d.data()}));$("productRows").innerHTML=productsCache.map(p=>`<tr><td>${p.image?'<img class="thumb" src="'+p.image+'">':''}</td><td>${p.name||""}</td><td>${p.category||""}</td><td>৳${p.price??0}</td><td>${p.stock??0}</td><td><button class="secondary" data-edit="${p.id}">Edit</button><button class="secondary" data-delete="${p.id}">Delete</button></td></tr>`).join("");}
 $("saveProduct").onclick=async()=>{try{const data={name:$("pName").value.trim(),category:$("pCategory").value.trim()||"dropshoulder",price:Number($("pPrice").value),image:selectedImageData || $("pImage").value.trim(),stock:Number($("pStock").value),updatedAt:new Date().toISOString()};if(!data.name||!Number.isFinite(data.price)||data.price<0)throw Error("Enter a product name and valid price.");if(!data.category)throw Error("Please select a collection / category.");if(!data.image)throw Error("Upload a product image or enter an Image URL.");const id=$("pId").value;if(id)await updateDoc(doc(db,"products",id),data);else await addDoc(collection(db,"products"),{...data,createdAt:new Date().toISOString()});clearProduct();await loadProducts();status("Product saved.")}catch(e){status(e.message)}};
 function clearProduct(){$("pId").value="";["pName","pCategory","pImage"].forEach(x=>$(x).value="");$("pImageFile").value="";selectedImageData="";$("imagePreview").textContent="No image selected.";$("pPrice").value=500;$("pStock").value=0}
