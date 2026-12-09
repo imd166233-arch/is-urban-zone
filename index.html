@@ -468,7 +468,7 @@ async function sendOrder(){
     if(typeof window.saveOrderToFirestore!=="function")throw new Error("Order service is not ready. Please refresh and try again.");
     const orderId=await window.saveOrderToFirestore({
       name:n,phone:ph,address:ad,payment:pay,deliveryArea:deliveryText,
-      deliveryCharge:delivery,items:cart.map(x=>({productId:x.id,name:x.name||("Product #"+x.id),size:x.size,price:x.price})),
+      deliveryCharge:delivery,items:cart.map(x=>({productId:x.id,name:x.name||("Product #"+x.id),size:x.size,price:x.price,image:x.image||""})),
       subtotal,total,status:"Pending",createdAt:new Date().toISOString()
     });
     cart=[];
