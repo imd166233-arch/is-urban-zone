@@ -483,8 +483,22 @@ try {
   const filter = document.getElementById("categoryFilter");
   const categories = new Map();
   collectionSnapshot.docs.forEach(d => categories.set(d.id, d.data().name || d.id));
+
+  // Match the old built-in Drop Shoulder products to the collection by its display name,
+  // even if the collection ID/slug was entered with a different spelling.
+  const dropCollection = collectionSnapshot.docs.find(d => {
+    const name = String(d.data().name || d.id).toLowerCase().replace(/[^a-z]/g, "");
+    return name === "dropsholder" || name === "dropshoulder" || name === "dropshoulder";
+  });
+  const legacyCategoryId = dropCollection ? dropCollection.id : "dropshoulder";
+  PRODUCTS.forEach(product => {
+    if (normalizeCategory(product.category) === "dropshoulder") {
+      product.category = legacyCategoryId;
+    }
+  });
+
   snapshot.docs.forEach(d => {
-    const category = d.data().category || "dropshoulder";
+    const category = d.data().category || legacyCategoryId;
     if (!categories.has(category)) categories.set(category, category);
   });
   filter.innerHTML = '<option value="all">All categories</option>' +
