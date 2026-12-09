@@ -172,6 +172,32 @@ html,body{background:var(--bg);color:var(--text)}body:before{display:none}
 @media(max-width:700px){.fashion-arrow{width:34px;height:34px;font-size:23px}.fashion-arrow.prev{left:9px}.fashion-arrow.next{right:9px}.fashion-controls{bottom:12px}.fashion-pause{right:12px;bottom:8px}}
 @media(prefers-reduced-motion:reduce){.fashion-slide{transition:none}}
 </style>
+
+<style>
+/* Clean standard cream storefront background */
+:root{
+  --bg:#f6f2e9;--surface:#fffdf8;--surface2:#eee8dc;
+  --text:#29261f;--muted:#756f64;--line:#e2dbcf;
+  --accent:#b58a4b;--accent2:#8b6835;
+}
+html,body{background:#f6f2e9!important;color:#29261f}
+.hero{background:#f6f2e9!important}
+.single-fashion-banner{background:#f6f2e9!important}
+.about{background:#eee8dc!important;border-color:#e1d9cc}
+.about-grid{background:transparent}
+.contact{background:#eee8dc!important;border-color:#ded4c4;box-shadow:none}
+.footer{background:#eee8dc!important}
+.section{background:#f6f2e9}
+.card{background:#fffdf8;box-shadow:0 2px 10px rgba(60,48,30,.045)}
+.card:hover{box-shadow:0 5px 14px rgba(60,48,30,.08)}
+.feature{background:#faf7f0}
+.fashion-banner{background:#e9e1d4}
+.fashion-banner:after{background:linear-gradient(90deg,rgba(248,245,238,.94) 0%,rgba(248,245,238,.82) 34%,rgba(248,245,238,.18) 64%,transparent 100%)}
+.fashion-arrow,.fashion-pause{background:rgba(45,40,32,.38)}
+@media(max-width:700px){
+ .fashion-banner:after{background:linear-gradient(180deg,rgba(248,245,238,.94) 0%,rgba(248,245,238,.82) 36%,rgba(248,245,238,.04) 78%)}
+}
+</style>
 </head>
 <body>
 <div class="topbar">Cash on Delivery Available &nbsp; • &nbsp; Dhaka Delivery ৳70 &nbsp; • &nbsp; Outside Dhaka ৳130</div>
