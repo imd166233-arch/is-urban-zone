@@ -514,10 +514,11 @@ try {
         category: data.category || "dropshoulder",
         price: Number(data.price ?? 500),
         image: data.image || "",
+        legacy: data.legacy === true,
         desc: data.description || "Premium fashion"
       };
     }).filter(product => product.image);
-    PRODUCTS = [...PRODUCTS, ...cloudProducts];
+    PRODUCTS = cloudProducts.some(product => product.legacy) ? cloudProducts : [...PRODUCTS, ...cloudProducts];
   }
   renderProducts();
 } catch (error) {
