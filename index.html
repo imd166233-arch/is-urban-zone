@@ -253,6 +253,23 @@ body:before{display:none!important}
 }
 </style>
 
+
+<style id="two-category-fashion-banners">
+/* Two separate category banners: Drop Shoulder and Sweatshirt */
+.fashion-banner{height:570px!important;background:#e9e0d2!important}
+.fashion-slide .fashion-model{object-fit:cover!important;object-position:center 30%!important}
+.fashion-slide:nth-child(2) .fashion-model{object-position:center 28%!important}
+.fashion-copy{width:min(470px,47%)!important}
+.fashion-copy h1{font-size:clamp(52px,6.3vw,78px)!important}
+.fashion-copy p{max-width:410px!important}
+@media(max-width:700px){
+ .fashion-banner{height:590px!important}
+ .fashion-slide .fashion-model{object-position:62% center!important}
+ .fashion-slide:nth-child(2) .fashion-model{object-position:58% center!important}
+ .fashion-copy{width:86%!important;top:7%!important;left:7%!important}
+ .fashion-copy h1{font-size:50px!important}
+}
+</style>
 </head>
 <body>
 <div class="topbar">Cash on Delivery Available &nbsp; • &nbsp; Dhaka Delivery ৳70 &nbsp; • &nbsp; Outside Dhaka ৳130</div>
@@ -267,10 +284,27 @@ body:before{display:none!important}
 
 <main id="home">
 <section class="hero single-fashion-banner" id="home"><div class="container"><div class="fashion-banner" id="fashionCarousel" aria-label="IS Urban Zone fashion banners">
-<div class="fashion-slide active"><img class="fashion-model" src="https://images.unsplash.com/photo-1622131527801-78b144aa7f2c?auto=format&fit=crop&w=1800&q=85" alt="Male fashion model in an oversized beige T-shirt" fetchpriority="high"><div class="fashion-copy"><div class="eyebrow">IS URBAN ZONE · NEW SEASON</div><h1>Wear your<br><em>own style.</em></h1><p>Discover everyday streetwear with a confident fit. Explore our Drop Shoulder collection and find your look.</p><div class="hero-actions"><a class="btn btn-primary" href="#shop">SHOP COLLECTION</a><a class="btn btn-ghost" href="#about">DISCOVER THE BRAND</a></div><div class="fashion-note">PREMIUM DROP SHOULDER · CASH ON DELIVERY</div></div><div class="fashion-index">IS / 001</div></div>
-<div class="fashion-slide"><img class="fashion-model" src="https://images.unsplash.com/photo-1614492025699-2a9ea5b8c58b?auto=format&fit=crop&w=1800&q=85" alt="Fashion model wearing modern streetwear" loading="lazy"><div class="fashion-copy"><div class="eyebrow">IS URBAN ZONE · STREETWEAR</div><h1>Make it<br><em>your look.</em></h1><p>Keep it simple. Keep it confident. Find everyday styles that match your personality.</p><div class="hero-actions"><a class="btn btn-primary" href="#shop">EXPLORE COLLECTION</a><a class="btn btn-ghost" href="#about">OUR BRAND</a></div><div class="fashion-note">MODERN FIT · EASY ORDERING</div></div><div class="fashion-index">IS / 002</div></div>
-<div class="fashion-slide"><img class="fashion-model" src="https://images.unsplash.com/photo-1630697550133-94d69d4a7f7a?auto=format&fit=crop&w=1800&q=85" alt="Fashion model in a contemporary outfit" loading="lazy"><div class="fashion-copy"><div class="eyebrow">IS URBAN ZONE · EVERYDAY STYLE</div><h1>Style that<br><em>speaks.</em></h1><p>Discover your next favourite look from our Drop Shoulder collection. Order easily with Cash on Delivery.</p><div class="hero-actions"><a class="btn btn-primary" href="#shop">SHOP NOW</a><a class="btn btn-ghost" href="#contact">CONTACT US</a></div><div class="fashion-note">CASH ON DELIVERY AVAILABLE</div></div><div class="fashion-index">IS / 003</div></div>
-<button class="fashion-arrow prev" type="button" aria-label="Previous banner" onclick="changeFashionSlide(-1)">‹</button><button class="fashion-arrow next" type="button" aria-label="Next banner" onclick="changeFashionSlide(1)">›</button><div class="fashion-controls"><button class="fashion-dot active" type="button" aria-label="Show banner 1" onclick="goFashionSlide(0)"></button><button class="fashion-dot" type="button" aria-label="Show banner 2" onclick="goFashionSlide(1)"></button><button class="fashion-dot" type="button" aria-label="Show banner 3" onclick="goFashionSlide(2)"></button></div><button class="fashion-pause" type="button" id="fashionPause" aria-label="Pause automatic slides" onclick="toggleFashionAutoplay()">Ⅱ</button>
+<div class="fashion-slide active">
+<img class="fashion-model" src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1800&q=85" alt="Male model wearing casual streetwear for the Drop Shoulder collection" fetchpriority="high">
+<div class="fashion-copy">
+<div class="eyebrow">IS URBAN ZONE · DROP SHOULDER</div>
+<h1>Own the<br><em>street style.</em></h1>
+<p>Relaxed fit. Confident look. Explore everyday Drop Shoulder styles made for your streetwear wardrobe.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="#shop">SHOP DROP SHOULDER</a><a class="btn btn-ghost" href="#about">DISCOVER THE BRAND</a></div>
+<div class="fashion-note">PREMIUM DROP SHOULDER · CASH ON DELIVERY</div>
+</div><div class="fashion-index">IS / 001</div>
+</div>
+<div class="fashion-slide">
+<img class="fashion-model" src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1800&q=85" alt="Male fashion model in a modern sweatshirt look" loading="lazy">
+<div class="fashion-copy">
+<div class="eyebrow">IS URBAN ZONE · SWEATSHIRT</div>
+<h1>Layer up.<br><em>Stand out.</em></h1>
+<p>Comfort meets modern style. Discover sweatshirt looks for a clean, confident everyday outfit.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="#shop">SHOP SWEATSHIRTS</a><a class="btn btn-ghost" href="#contact">ORDER WITH COD</a></div>
+<div class="fashion-note">MODERN SWEATSHIRT · EVERYDAY COMFORT</div>
+</div><div class="fashion-index">IS / 002</div>
+</div>
+<button class="fashion-arrow prev" type="button" aria-label="Previous banner" onclick="changeFashionSlide(-1)">‹</button><button class="fashion-arrow next" type="button" aria-label="Next banner" onclick="changeFashionSlide(1)">›</button><div class="fashion-controls"><button class="fashion-dot active" type="button" aria-label="Show Drop Shoulder banner" onclick="goFashionSlide(0)"></button><button class="fashion-dot" type="button" aria-label="Show Sweatshirt banner" onclick="goFashionSlide(1)"></button></div><button class="fashion-pause" type="button" id="fashionPause" aria-label="Pause automatic slides" onclick="toggleFashionAutoplay()">Ⅱ</button>
 </div></div></section>
 
 
