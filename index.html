@@ -397,11 +397,12 @@ function loadProducts(){
   }));
   renderProducts();
 }
+function normalizeCategory(value){return String(value||"dropshoulder").trim().toLowerCase();}
 function renderProducts(){
   const q=document.getElementById("search").value.trim().toLowerCase();
   const s=document.getElementById("sort").value;
-  const category=document.getElementById("categoryFilter").value;
-  let list=PRODUCTS.filter(p=>p.name.toLowerCase().includes(q)&&(category==="all"||String(p.category||"dropshoulder").toLowerCase()===category));
+  const category=normalizeCategory(document.getElementById("categoryFilter").value);
+  let list=PRODUCTS.filter(p=>String(p.name||"").toLowerCase().includes(q)&&(category==="all"||normalizeCategory(p.category)===category));
   if(s==="featured") list.sort((a,b)=>a.id-b.id); if(s==="low") list.sort((a,b)=>a.price-b.price);
   if(s==="high") list.sort((a,b)=>b.price-a.price);
   document.getElementById("resultCount").textContent=`${list.length} product${list.length===1?"":"s"}`;
