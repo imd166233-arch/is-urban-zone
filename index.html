@@ -63,7 +63,7 @@ body{font-family:Inter,Arial,sans-serif;letter-spacing:.1px}
 .hero-visual-box{border-radius:2px;box-shadow:inset 0 0 80px rgba(0,0,0,.5)}
 .section{padding:88px 0}
 .section-head h2{letter-spacing:-1px}
-.filters{grid-template-columns:1fr 220px;max-width:900px}
+.filters{grid-template-columns:1fr 220px 220px;max-width:1100px}
 .field{border-radius:4px;background:#0d0d0d}
 .products{grid-template-columns:repeat(4,1fr);gap:20px}
 .card{border-radius:2px;background:#0d0d0d;border-color:#202020}
@@ -125,6 +125,7 @@ body{font-family:Inter,Arial,sans-serif;letter-spacing:.1px}
 <div class="section-head"><div><div class="eyebrow">The collection</div><h2>Shop the drop</h2></div><p><span id="resultCount">Loading products...</span> • 200 total items</p></div>
 <div class="filters">
 <input id="search" class="field" placeholder="Search products..." oninput="renderProducts()">
+<select id="categoryFilter" class="field" onchange="renderProducts()"><option value="all">All categories</option></select>
 <select id="sort" class="field" onchange="renderProducts()"><option value="featured">Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select>
 </div>
 <div id="products" class="products"><div class="empty">Loading Drop Shoulder collection...</div></div>
@@ -399,7 +400,8 @@ function loadProducts(){
 function renderProducts(){
   const q=document.getElementById("search").value.trim().toLowerCase();
   const s=document.getElementById("sort").value;
-  let list=PRODUCTS.filter(p=>p.name.toLowerCase().includes(q));
+  const category=document.getElementById("categoryFilter").value;
+  let list=PRODUCTS.filter(p=>p.name.toLowerCase().includes(q)&&(category==="all"||String(p.category||"dropshoulder").toLowerCase()===category));
   if(s==="featured") list.sort((a,b)=>a.id-b.id); if(s==="low") list.sort((a,b)=>a.price-b.price);
   if(s==="high") list.sort((a,b)=>b.price-a.price);
   document.getElementById("resultCount").textContent=`${list.length} product${list.length===1?"":"s"}`;
@@ -408,7 +410,7 @@ function renderProducts(){
     <article class="card">
       <div class="card-media"><img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('img-error')"><span class="badge">Premium</span><span class="serial">#${String(p.id).padStart(3,"0")}</span></div>
       <div class="card-body">
-        <div class="product-label">DROP SHOULDER</div>
+        <div class="product-label">${String(p.category||"dropshoulder").replace(/[-_]/g," ").toUpperCase()}</div>
         <div class="price">৳${p.price}</div>
         <div class="card-row">
           <select class="field" id="size-${p.id}" aria-label="Size"><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
@@ -472,11 +474,20 @@ document.getElementById("cartModal").addEventListener("click",e=>{if(e.target.id
 <script type="module">
 import { db } from "./firebase-config.js";
 import { collection, getDocs } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-// If the admin has published products to Firestore, show those products.
-// Otherwise preserve the existing GitHub-hosted catalog as a fallback.
 try {
-  const snapshot = await getDocs(collection(db, "products"));
+  const [snapshot, collectionSnapshot] = await Promise.all([
+    getDocs(collection(db, "products")),
+    getDocs(collection(db, "collections"))
+  ]);
+  const filter = document.getElementById("categoryFilter");
+  const categories = new Map();
+  collectionSnapshot.docs.forEach(d => categories.set(d.id, d.data().name || d.id));
+  snapshot.docs.forEach(d => {
+    const category = d.data().category || "dropshoulder";
+    if (!categories.has(category)) categories.set(category, category);
+  });
+  filter.innerHTML = '<option value="all">All categories</option>' +
+    Array.from(categories, ([id, name]) => '<option value="' + id + '">' + name + '</option>').join("");
   if (!snapshot.empty) {
     const nextId = PRODUCTS.reduce((max, product) => Math.max(max, Number(product.id) || 0), 0) + 1;
     const cloudProducts = snapshot.docs.map((item, index) => {
@@ -488,15 +499,12 @@ try {
         category: data.category || "dropshoulder",
         price: Number(data.price ?? 500),
         image: data.image || "",
-        desc: data.description || "Premium Drop Shoulder • Modern men's fashion"
+        desc: data.description || "Premium fashion"
       };
     }).filter(product => product.image);
-    // Keep the existing GitHub catalog visible and append admin-managed products.
     PRODUCTS = [...PRODUCTS, ...cloudProducts];
-    renderProducts();
-    document.getElementById("resultCount").textContent =
-      PRODUCTS.length + " products";
   }
+  renderProducts();
 } catch (error) {
   console.error("Could not load Firestore catalog; showing existing catalog.", error);
 }
