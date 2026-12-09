@@ -309,6 +309,7 @@ body:before{display:none!important}
 
 
 
+<section class="section" id="managedBanners" style="display:none"><div class="container"><div id="managedBannerList" class="products"></div></div></section>
 <section class="section" id="shop">
 <div class="container">
 <div class="section-head"><div><div class="eyebrow">The collection</div><h2>Shop the drop</h2></div><p><span id="resultCount">Loading products...</span> • <span id="totalItems">0</span> designs to explore</p></div>
@@ -332,6 +333,7 @@ body:before{display:none!important}
 <section class="section" id="contact"><div class="container contact"><div class="eyebrow">Get in touch</div><h2>Ready to order?</h2><p>Choose your products, select sizes and place your order with Cash on Delivery.</p><button class="btn btn-primary" onclick="openCart()">VIEW CART & ORDER</button></div></section>
 </main>
 
+<section class="section" id="customerReviews" style="display:none"><div class="container"><div class="section-head"><div><div class="eyebrow">CUSTOMER FEEDBACK</div><h2>What customers say</h2></div></div><div id="publicReviewList" class="products"></div></div></section>
 <footer class="footer"><div class="container footer-inner"><div>© 2026 IS Urban Zone</div><div>Premium Drop Shoulder Collection</div></div></footer>
 
 <div class="modal" id="cartModal">
@@ -681,7 +683,7 @@ document.getElementById("cartModal").addEventListener("click",e=>{if(e.target.id
 
 <script type="module">
 import { db } from "./firebase-config.js";
-import { collection, getDocs, addDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { collection, getDocs, addDoc, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 window.saveOrderToFirestore = async orderData => {
   const saved = await addDoc(collection(db, "orders"), orderData);
   return saved.id;
@@ -783,6 +785,14 @@ try {
   carousel.addEventListener("focusout",()=>{if(!paused)start();});
   show(0);start();
 })();
+
+try{
+ const [lp,bs,rs,ts]=await Promise.all([getDoc(doc(db,"settings","landing")),getDoc(doc(db,"settings","banners")),getDoc(doc(db,"settings","reviews")),getDoc(doc(db,"settings","tracking"))]);
+ if(lp.exists()){const d=lp.data(),copy=document.querySelector(".fashion-copy");if(copy){const e=copy.querySelector(".eyebrow"),h=copy.querySelector("h1"),p=copy.querySelector("p"),btn=copy.querySelector(".hero-actions .btn-primary");if(e&&d.eyebrow)e.textContent=d.eyebrow;if(h&&d.title)h.textContent=d.title;if(p&&d.description)p.textContent=d.description;if(btn){if(d.button)btn.textContent=d.button;if(d.link)btn.href=d.link}}}
+ if(bs.exists()){const items=(bs.data().items||[]).filter(x=>x.active);if(items.length){const wrap=document.getElementById("managedBanners"),list=document.getElementById("managedBannerList");list.innerHTML=items.map(x=>'<a class="product-card" href="'+String(x.link||"#shop").replace(/["<>]/g,"")+'"><img src="'+String(x.image||"").replace(/["<>]/g,"")+'" alt="Promotion" style="width:100%;height:220px;object-fit:cover"><div class="product-info"><h3>'+String(x.title||"").replace(/[&<>"']/g,"")+'</h3><span>'+String(x.button||"Shop Now").replace(/[&<>"']/g,"")+'</span></div></a>').join("");wrap.style.display="block"}}
+ if(rs.exists()){const items=(rs.data().items||[]).filter(x=>x.approved);if(items.length){const wrap=document.getElementById("customerReviews"),list=document.getElementById("publicReviewList");list.innerHTML=items.map(x=>'<article class="product-card" style="padding:20px"><strong>'+String(x.name||"Customer").replace(/[&<>"']/g,"")+'</strong><div>'+("★".repeat(Math.max(1,Math.min(5,Number(x.rating)||5))))+'</div><p>'+String(x.text||"").replace(/[&<>"']/g,"")+'</p></article>').join("");wrap.style.display="block"}}
+ if(ts.exists()){const t=ts.data();if(t.metaPixelId&&/^\d{5,25}$/.test(t.metaPixelId)){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',t.metaPixelId);fbq('track','PageView')}if(t.gtmId&&/^GTM-[A-Z0-9]+$/i.test(t.gtmId)){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!=='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f)})(window,document,'script','dataLayer',t.gtmId)}}
+}catch(e){console.warn("Optional site settings:",e)}
 </script>
 </body>
 </html>
