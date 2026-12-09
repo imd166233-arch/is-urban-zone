@@ -601,10 +601,10 @@ function renderProducts(){
 
   document.getElementById("products").innerHTML=list.length ? list.map(p=>`
     <article class="card">
-      <div class="card-media"><img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('img-error')"><span class="badge">Premium</span></div>
+      <div class="card-media"><img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('img-error')"><span class="badge">${p.oldPrice>p.price?Math.round((p.oldPrice-p.price)/p.oldPrice*100)+"% ছাড়":"Premium"}</span></div>
       <div class="card-body">
         <div class="product-label">${String(p.category||"dropshoulder").replace(/[-_]/g," ").toUpperCase()}</div>
-        <div class="price">৳${p.price}</div>
+        <div class="price">${p.oldPrice>p.price?'<del style="color:#777;font-size:13px;font-weight:500;margin-right:7px">৳'+p.oldPrice+'</del>':""}৳${p.price}</div>
         <div class="card-row">
           <select class="field" id="size-${p.id}" aria-label="Size"><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
           <button class="add" onclick="addCart(${p.id})">ADD TO CART</button>
@@ -725,7 +725,8 @@ try {
         firestoreId: item.id,
         name: data.name || "",
         category: data.category || "dropshoulder",
-        price: Number(data.price ?? 500),
+        price: Number(data.newPrice ?? data.price ?? 500),
+        oldPrice: Number(data.oldPrice ?? 0),
         image: data.image || "",
         legacy: data.legacy === true,
         desc: data.description || "Premium fashion"
