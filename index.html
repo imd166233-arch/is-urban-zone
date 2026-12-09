@@ -155,7 +155,24 @@ html,body{background:var(--bg);color:var(--text)}body:before{display:none}
 .delivery-option{background:#fff;border-color:#ddd4c8}.delivery-option strong{color:#302b24}.delivery-option span{color:#81796e}
 .checkout-note,.note{color:#777168}
 @media(max-width:700px){.single-fashion-banner{padding:16px 0 30px}.fashion-banner{height:590px}.fashion-model{object-position:63% center}.fashion-banner:after{background:linear-gradient(180deg,rgba(248,243,234,.96) 0%,rgba(248,243,234,.88) 36%,rgba(248,243,234,.05) 75%)}.fashion-copy{left:7%;top:7%;transform:none;width:86%}.fashion-copy h1{font-size:54px}.fashion-copy p{max-width:330px;font-size:13px}.fashion-note{font-size:8px;margin-top:18px}.fashion-index{color:#6b6256;text-shadow:none}}
-</style></head>
+</style>
+<style>
+/* Fashion banner carousel */
+.fashion-banner{cursor:default}
+.fashion-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s ease;z-index:0}
+.fashion-slide.active{opacity:1;visibility:visible;z-index:1}
+.fashion-slide .fashion-model{cursor:pointer}
+.fashion-arrow{position:absolute;z-index:4;top:50%;transform:translateY(-50%);width:42px;height:42px;border:1px solid rgba(255,255,255,.75);border-radius:50%;background:rgba(35,31,25,.45);color:#fff;font-size:28px;line-height:1;display:grid;place-items:center}
+.fashion-arrow:hover{background:#28251f}
+.fashion-arrow.prev{left:16px}.fashion-arrow.next{right:16px}
+.fashion-controls{position:absolute;z-index:5;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:9px}
+.fashion-dot{width:9px;height:9px;padding:0;border:1px solid #fff;border-radius:50%;background:rgba(255,255,255,.45)}
+.fashion-dot.active{width:25px;border-radius:10px;background:#fff}
+.fashion-pause{position:absolute;z-index:5;right:18px;bottom:13px;width:30px;height:30px;border:1px solid rgba(255,255,255,.7);border-radius:50%;background:rgba(35,31,25,.45);color:#fff;font-size:13px}
+@media(max-width:700px){.fashion-arrow{width:34px;height:34px;font-size:23px}.fashion-arrow.prev{left:9px}.fashion-arrow.next{right:9px}.fashion-controls{bottom:12px}.fashion-pause{right:12px;bottom:8px}}
+@media(prefers-reduced-motion:reduce){.fashion-slide{transition:none}}
+</style>
+</head>
 <body>
 <div class="topbar">Cash on Delivery Available &nbsp; • &nbsp; Dhaka Delivery ৳70 &nbsp; • &nbsp; Outside Dhaka ৳130</div>
 
@@ -168,7 +185,12 @@ html,body{background:var(--bg);color:var(--text)}body:before{display:none}
 </header>
 
 <main id="home">
-<section class="hero single-fashion-banner" id="home"><div class="container"><div class="fashion-banner"><img class="fashion-model" src="https://images.unsplash.com/photo-1795436752704-a2ba0d53d91d?auto=format&fit=crop&w=1800&q=85" alt="Male fashion model in an oversized beige T-shirt" fetchpriority="high"><div class="fashion-copy"><div class="eyebrow">IS URBAN ZONE · NEW SEASON</div><h1>Wear your<br><em>own style.</em></h1><p>Discover everyday streetwear with a confident fit. Explore our Drop Shoulder collection and find your look.</p><div class="hero-actions"><a class="btn btn-primary" href="#shop">SHOP COLLECTION</a><a class="btn btn-ghost" href="#about">DISCOVER THE BRAND</a></div><div class="fashion-note">PREMIUM DROP SHOULDER · CASH ON DELIVERY</div></div><div class="fashion-index">IS / 001</div></div></div></section>
+<section class="hero single-fashion-banner" id="home"><div class="container"><div class="fashion-banner" id="fashionCarousel" aria-label="IS Urban Zone fashion banners">
+<div class="fashion-slide active"><img class="fashion-model" src="https://images.unsplash.com/photo-1795436752704-a2ba0d53d91d?auto=format&fit=crop&w=1800&q=85" alt="Male fashion model in an oversized beige T-shirt" fetchpriority="high"><div class="fashion-copy"><div class="eyebrow">IS URBAN ZONE · NEW SEASON</div><h1>Wear your<br><em>own style.</em></h1><p>Discover everyday streetwear with a confident fit. Explore our Drop Shoulder collection and find your look.</p><div class="hero-actions"><a class="btn btn-primary" href="#shop">SHOP COLLECTION</a><a class="btn btn-ghost" href="#about">DISCOVER THE BRAND</a></div><div class="fashion-note">PREMIUM DROP SHOULDER · CASH ON DELIVERY</div></div><div class="fashion-index">IS / 001</div></div>
+<div class="fashion-slide"><img class="fashion-model" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1800&q=85" alt="Fashion model wearing modern streetwear" loading="lazy"><div class="fashion-copy"><div class="eyebrow">IS URBAN ZONE · STREETWEAR</div><h1>Make it<br><em>your look.</em></h1><p>Keep it simple. Keep it confident. Find everyday styles that match your personality.</p><div class="hero-actions"><a class="btn btn-primary" href="#shop">EXPLORE COLLECTION</a><a class="btn btn-ghost" href="#about">OUR BRAND</a></div><div class="fashion-note">MODERN FIT · EASY ORDERING</div></div><div class="fashion-index">IS / 002</div></div>
+<div class="fashion-slide"><img class="fashion-model" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1800&q=85" alt="Fashion model in a contemporary outfit" loading="lazy"><div class="fashion-copy"><div class="eyebrow">IS URBAN ZONE · EVERYDAY STYLE</div><h1>Style that<br><em>speaks.</em></h1><p>Discover your next favourite look from our Drop Shoulder collection. Order easily with Cash on Delivery.</p><div class="hero-actions"><a class="btn btn-primary" href="#shop">SHOP NOW</a><a class="btn btn-ghost" href="#contact">CONTACT US</a></div><div class="fashion-note">CASH ON DELIVERY AVAILABLE</div></div><div class="fashion-index">IS / 003</div></div>
+<button class="fashion-arrow prev" type="button" aria-label="Previous banner" onclick="changeFashionSlide(-1)">‹</button><button class="fashion-arrow next" type="button" aria-label="Next banner" onclick="changeFashionSlide(1)">›</button><div class="fashion-controls"><button class="fashion-dot active" type="button" aria-label="Show banner 1" onclick="goFashionSlide(0)"></button><button class="fashion-dot" type="button" aria-label="Show banner 2" onclick="goFashionSlide(1)"></button><button class="fashion-dot" type="button" aria-label="Show banner 3" onclick="goFashionSlide(2)"></button></div><button class="fashion-pause" type="button" id="fashionPause" aria-label="Pause automatic slides" onclick="toggleFashionAutoplay()">Ⅱ</button>
+</div></div></section>
 
 
 
@@ -615,5 +637,37 @@ try {
 }
 </script>
 
+
+<script>
+(function(){
+  const carousel=document.getElementById("fashionCarousel");
+  if(!carousel)return;
+  const slides=Array.from(carousel.querySelectorAll(".fashion-slide"));
+  const dots=Array.from(carousel.querySelectorAll(".fashion-dot"));
+  const pauseButton=document.getElementById("fashionPause");
+  let current=0, timer=null, paused=false;
+  function show(index){
+    current=(index+slides.length)%slides.length;
+    slides.forEach((slide,i)=>slide.classList.toggle("active",i===current));
+    dots.forEach((dot,i)=>dot.classList.toggle("active",i===current));
+  }
+  function stop(){if(timer){clearInterval(timer);timer=null;}}
+  function start(){stop();if(!paused && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){timer=setInterval(()=>show(current+1),5000);}}
+  window.changeFashionSlide=function(step){show(current+step);start();};
+  window.goFashionSlide=function(index){show(index);start();};
+  window.toggleFashionAutoplay=function(){
+    paused=!paused;
+    pauseButton.textContent=paused?"▶":"Ⅱ";
+    pauseButton.setAttribute("aria-label",paused?"Start automatic slides":"Pause automatic slides");
+    if(paused)stop();else start();
+  };
+  slides.forEach((slide)=>slide.querySelector(".fashion-model").addEventListener("click",()=>{show(current+1);start();}));
+  carousel.addEventListener("mouseenter",stop);
+  carousel.addEventListener("mouseleave",start);
+  carousel.addEventListener("focusin",stop);
+  carousel.addEventListener("focusout",()=>{if(!paused)start();});
+  show(0);start();
+})();
+</script>
 </body>
 </html>
