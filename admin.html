@@ -229,7 +229,7 @@ async function saveProduct(){
  if(!data.image)throw Error("Upload a product image or paste an image URL.");
  if(!data.description)throw Error("Write the product description.");
  const id=$("pId").value;
- if(id)await updateDoc(doc(db,"products",id),data);else await addDoc(collection(db,"products"),{...data,createdAt:new Date().toISOString()});
+ if(id)await updateDoc(doc(db,"products",id),data);else {const createdAt=new Date().toISOString();await addDoc(collection(db,"products"),{...data,createdAt,sortOrder:Date.now()});}
  clearProduct();await loadProducts();status("Product saved successfully.");
  }catch(e){status(e.message)}
 }
