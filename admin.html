@@ -159,9 +159,13 @@ async function loadProducts(){const snap=await getDocs(collection(db,"products")
 function renderProducts(){
  const term=$("productSearch").value.trim().toLowerCase(),category=$("productCategoryFilter").value;
  const names=new Map(collectionsCache.map(c=>[c.id,c.name||c.id]));
- const rows=productsCache.filter(p=>(category==="all"||p.category===category)&&(!term||[p.name,p.category,names.get(p.category)].join(" ").toLowerCase().includes(term)));
+ productsCache.forEach(p=>{if(p.category&&p.categoryName)names.set(p.category,p.categoryName)});
+ const filter=$("productCategoryFilter"),selected=filter.value;
+ filter.innerHTML='<option value="all">All categories</option>'+Array.from(new Set(productsCache.filter(p=>p.category).map(p=>p.category))).map(id=>'<option value="'+escapeOrderText(id)+'">'+escapeOrderText(names.get(id)||id)+'</option>').join("");
+ if(Array.from(filter.options).some(o=>o.value===selected))filter.value=selected;
+ const rows=productsCache.filter(p=>(category==="all"||p.category===category)&&(!term||[p.name,p.category,p.categoryName,names.get(p.category)].join(" ").toLowerCase().includes(term)));
  $("productCount").textContent="Showing "+rows.length+" of "+productsCache.length+" products";
- $("productRows").innerHTML=rows.map(p=>`<tr><td>${p.image?'<img class="thumb" src="'+escapeOrderText(p.image)+'" alt="Product">':"No image"}</td><td>${escapeOrderText(p.name||"")}</td><td>${escapeOrderText(names.get(p.category)||p.category||"—")}</td><td>৳${Number(p.price??0).toLocaleString("en-BD")}</td><td>${Number(p.stock??0)}</td><td><button class="secondary" data-edit="${escapeOrderText(p.id)}">Edit</button> <button class="secondary" data-delete="${escapeOrderText(p.id)}">Delete</button></td></tr>`).join("")||'<tr><td colspan="6" class="muted">No products found.</td></tr>';
+ $("productRows").innerHTML=rows.map(p=>`<tr><td>${p.image?'<img class="thumb" src="'+escapeOrderText(p.image)+'" alt="Product">':"No image"}</td><td>${escapeOrderText(p.name||"")}</td><td>${escapeOrderText(p.categoryName||names.get(p.category)||p.category||"—")}</td><td>৳${Number(p.price??0).toLocaleString("en-BD")}</td><td>${Number(p.stock??0)}</td><td><button class="secondary" data-edit="${escapeOrderText(p.id)}">Edit</button> <button class="secondary" data-delete="${escapeOrderText(p.id)}">Delete</button></td></tr>`).join("")||'<tr><td colspan="6" class="muted">No products found.</td></tr>';
 }
 $("productSearch").oninput=renderProducts;$("productCategoryFilter").onchange=renderProducts;
 function fillGenderCategories(){
