@@ -98,7 +98,6 @@ input,select,textarea{width:100%;padding:11px 12px;margin:7px 0 14px;background:
 </div>
 <section id="products" class="panel tab hidden">
 <h2>Products</h2>
-<div style="margin:12px 0;padding:12px;border:1px solid #e3c9a8;border-radius:10px"><strong>Remove Dropsholder products</strong><p class="muted">This permanently deletes every product record marked with the Dropsholder subcategory.</p><button id="deleteDropsholderProducts" type="button" style="background:#9b2c2c;color:white">Delete all Dropsholder products</button></div>
 <p class="muted">Product images currently use public image URLs from your GitHub repository. This avoids paid Firebase Storage.</p>
 <div class="pc-section"><div class="pc-section-title">PRODUCT INFORMATION</div><div class="pc-grid">
 <div><label>Product Name *</label><input id="pName" placeholder="Enter product name"></div>
@@ -237,20 +236,7 @@ async function saveProduct(){
 $("saveProduct").onclick=saveProduct;
 $("deleteDropsholderProducts").onclick=async()=>{
  const matches=productsCache.filter(p=>String(p.subcategory||p.category||"").trim().toLowerCase().replace(/[ _-]/g,"")==="dropsholder" || String(p.subcategoryName||p.categoryName||p.storeCategory||"").trim().toLowerCase().replace(/[ _-]/g,"")==="dropsholder");
- if(!matches.length){status("No Dropsholder products found.");return;}
- if(!confirm("Permanently delete all "+matches.length+" Dropsholder products and their product images from the store? This cannot be undone."))return;
- try{for(let i=0;i<matches.length;i+=400){const batch=writeBatch(db);matches.slice(i,i+400).forEach(p=>batch.delete(doc(db,"products",p.id)));await batch.commit();}await loadProducts();status("Deleted "+matches.length+" Dropsholder products and removed their images from the store.");}
- catch(e){status("Delete failed: "+e.message);}
-};
-
-function clearProduct(){
- $("pId").value="";
- ["pName","pGender","pSubcategory","pChildcategory","pSizes","pImage","pOldPrice","pPrice","pDiscountPreview","pDescription"].forEach(id=>$(id).value="");
- $("pStock").value=0;$("pStatus").value="active";$("pImageFile").value="";selectedImageData="";
- $("imagePreview").textContent="No image selected.";
-}
-
-$("clearProduct").onclick=clearProduct;
+ if(!matches.length){status("No Dropsholder products found.");rlick=clearProduct;
 $("productRows").onclick=async e=>{
  const id=e.target.dataset.edit||e.target.dataset.delete;if(!id)return;
  const p=productsCache.find(x=>x.id===id);if(!p)return;
