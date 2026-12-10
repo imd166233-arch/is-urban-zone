@@ -175,16 +175,30 @@ const PRODUCT_SUBCATEGORIES=[
  {id:"dropsholder",name:"Dropsholder"},
  {id:"tshirt",name:"T-Shirt"}
 ];
-const WINTER_CHILD_CATEGORIES=[
- {id:"premium_button_hoodie",name:"Premium Button Hoodie"},
- {id:"standard_hoodie",name:"Standard Hoodie"},
- {id:"premium_sweatshirt",name:"Premium Sweatshirt"},
- {id:"standard_sweatshirt",name:"Standard Sweatshirt"},
- {id:"premium_highneck",name:"Premium Highneck"},
- {id:"standard_highneck",name:"Standard Highneck"},
- {id:"full_zipper_hoodie",name:"Full Zipper Hoodie"},
- {id:"half_zipper",name:"Half Zipper"}
-];
+const CHILD_CATEGORIES={
+ winter_collection:[
+  {id:"premium_button_hoodie",name:"Premium Button Hoodie"},
+  {id:"standard_hoodie",name:"Standard Hoodie"},
+  {id:"premium_sweatshirt",name:"Premium Sweatshirt"},
+  {id:"standard_sweatshirt",name:"Standard Sweatshirt"},
+  {id:"premium_highneck",name:"Premium Highneck"},
+  {id:"standard_highneck",name:"Standard Highneck"},
+  {id:"full_zipper_hoodie",name:"Full Zipper Hoodie"},
+  {id:"half_zipper",name:"Half Zipper"}
+ ],
+ polo:[
+  {id:"premium_polo",name:"Premium Polo"},
+  {id:"standard_polo",name:"Standard Polo"}
+ ],
+ dropsholder:[
+  {id:"premium_dropsholder",name:"Premium Dropsholder"},
+  {id:"standard_dropsholder",name:"Standard Dropsholder"}
+ ],
+ tshirt:[
+  {id:"premium_tshirt",name:"Premium T-Shirt"},
+  {id:"standard_tshirt",name:"Standard T-Shirt"}
+ ]
+};
 function fillGenderCategories(){
  const el=$("pSubcategory"),prev=el.value;
  el.innerHTML='<option value="">Select sub category</option>'+PRODUCT_SUBCATEGORIES.map(x=>'<option value="'+x.id+'">'+x.name+'</option>').join("");
@@ -193,9 +207,9 @@ function fillGenderCategories(){
 }
 function updateProductChildcategoryOptions(){
  const sub=$("pSubcategory").value,el=$("pChildcategory"),prev=el.value;
- const rows=sub==="winter_collection"?WINTER_CHILD_CATEGORIES:[];
- el.disabled=!sub||sub!=="winter_collection";
- el.innerHTML='<option value="">'+(sub==="winter_collection"?"Select child category":"No child categories for this sub category")+'</option>'+rows.map(x=>'<option value="'+x.id+'">'+x.name+'</option>').join("");
+ const rows=CHILD_CATEGORIES[sub]||[];
+ el.disabled=!sub;
+ el.innerHTML='<option value="">'+(sub?"Select child category":"Select sub category first")+'</option>'+rows.map(x=>'<option value="'+x.id+'">'+x.name+'</option>').join("");
  if(rows.some(x=>x.id===prev))el.value=prev;
 }
 $("pGender").onchange=fillGenderCategories;
@@ -207,7 +221,7 @@ async function saveProduct(){
  if(!data.name)throw Error("Enter product name.");
  if(!data.gender)throw Error("Select Men or Women.");
  if(!data.subcategory)throw Error("Select a sub category.");
- if(data.subcategory==="winter_collection"&&!data.childCategory)throw Error("Select a winter collection child category.");
+ if(!data.childCategory)throw Error("Select a child category.");
  if(!Number.isFinite(data.oldPrice)||data.oldPrice<0||!Number.isFinite(data.price)||data.price<0)throw Error("Enter valid old and new prices.");
  if(!Number.isFinite(data.stock)||data.stock<0)throw Error("Enter valid stock quantity.");
  if(!data.image)throw Error("Upload a product image or paste an image URL.");
