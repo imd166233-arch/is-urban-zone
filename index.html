@@ -270,6 +270,32 @@ body:before{display:none!important}
  .fashion-copy h1{font-size:50px!important}
 }
 </style>
+
+<style id="clear-full-banner-fix">
+/* Show the complete supplied banner artwork without cropping or overlaying it */
+.fashion-banner{
+  height:auto!important;
+  aspect-ratio:8/3!important;
+  min-height:0!important;
+  background:#f6f2e9!important;
+  overflow:hidden!important;
+}
+.fashion-slide .fashion-model{
+  width:100%!important;
+  height:100%!important;
+  inset:0!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  background:#f6f2e9!important;
+}
+.fashion-banner:after{display:none!important}
+.fashion-copy,.fashion-index{display:none!important}
+@media(max-width:700px){
+  .fashion-banner{height:auto!important;aspect-ratio:8/3!important}
+  .fashion-slide .fashion-model{object-fit:contain!important;object-position:center!important}
+}
+</style>
+
 </head>
 <body>
 
