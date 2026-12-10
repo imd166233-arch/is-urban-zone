@@ -282,7 +282,7 @@ function renderProductTaxonomy(){
 }
 function updateProductSubcategoryOptions(){const category=$("pCategory").value;const rows=productTaxonomy.subcategories.filter(x=>!category||x.parentId===category);fillTaxonomySelect("pSubcategory",rows,"Select subcategory");updateProductChildcategoryOptions()}
 function updateProductChildcategoryOptions(){const sub=$("pSubcategory").value;const rows=productTaxonomy.childcategories.filter(x=>!sub||x.parentId===sub);fillTaxonomySelect("pChildcategory",rows,"Select childcategory")}
-$("pCategory").onchange=updateProductSubcategoryOptions;$("pSubcategory").onchange=updateProductChildcategoryOptions;
+$("pCategory").onchange=()=>{};$("pSubcategory")&&($("pSubcategory").onchange=updateProductChildcategoryOptions);
 function updateDiscountPreview(){const old=Number($("pOldPrice").value||0),now=Number($("pPrice").value||0);$("pDiscountPreview").value=old>now&&old>0?Math.round((old-now)/old*100)+"% discount":(old>0&&now>=old?"No discount":"Enter old and new price")}
 $("pOldPrice").addEventListener("input",updateDiscountPreview);$("pPrice").addEventListener("input",updateDiscountPreview);
 function updateSimpleDiscount(){const old=Number($("pOldPrice").value||0),now=Number($("pPrice").value||0);$("pDiscountPreview").value=old>now&&old>0?Math.round((old-now)/old*100)+"% discount":(old>0?"No discount":"Enter prices")}
