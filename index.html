@@ -509,6 +509,7 @@ try {
   PRODUCTS.forEach(p=>{if(normalizeCategory(p.category)==="dropshoulder")p.category=legacyCategoryId;});
   PRODUCTS.forEach(p=>{p.categoryName=p.categoryName||categories.get(p.category)||p.category;p.gender=p.gender||"men";});
   snapshot.docs.forEach(d=>{const x=d.data(),name=x.categoryName||categories.get(x.category)||x.category;if(name)categories.set(x.category,name);});
+  for(const [id,name] of categories){if(["dropsholder","dropshoulder"].includes(normalizeCategory(id))||["dropsholder","dropshoulder"].includes(normalizeCategory(name)))categories.delete(id);}
   filter.innerHTML='<option value="all">All categories</option>'+Array.from(new Set(Array.from(categories.values()))).map(n=>'<option value="'+String(n).replace(/"/g,'&quot;')+'">'+String(n).replace(/</g,'&lt;')+'</option>').join("");
   if (!snapshot.empty) {
     const nextId = PRODUCTS.reduce((max, product) => Math.max(max, Number(product.id) || 0), 0) + 1;
