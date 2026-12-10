@@ -102,8 +102,8 @@ input,select,textarea{width:100%;padding:11px 12px;margin:7px 0 14px;background:
 <div class="pc-section"><div class="pc-section-title">PRODUCT INFORMATION</div><div class="pc-grid">
 <div><label>Product Name *</label><input id="pName" placeholder="Enter product name"></div>
 <div><label>Gender *</label><select id="pGender"><option value="">Select gender</option><option value="men">Men</option><option value="women">Women</option></select></div>
-<div><label>Category *</label><select id="pCategory"><option value="">Select gender first</option></select></div>
-<div><label>Product Display Category *</label><select id="pStoreCategory"><option value="">Select product display category</option><option value="Premium Dropsholder">Premium Dropsholder</option><option value="Premium Hoodie">Premium Hoodie</option><option value="Premium Sweatshirt">Premium Sweatshirt</option><option value="Premium Highneck">Premium Highneck</option></select><small class="muted">Choose the collection where this product should appear on the customer website.</small></div>
+<div><label>Sub Category *</label><select id="pSubcategory"><option value="">Select sub category</option><option value="winter_collection">Winter Collection</option><option value="polo">Polo</option><option value="dropsholder">Dropsholder</option><option value="tshirt">T-Shirt</option></select></div>
+<div><label>Child Category *</label><select id="pChildcategory" disabled><option value="">Select sub category first</option></select></div>
 </div></div>
 <div class="pc-section"><div class="pc-section-title">PRICE & STOCK</div><div class="pc-grid pc-three">
 <div><label>Old Price (৳) *</label><input id="pOldPrice" type="number" min="0" placeholder="Regular price"></div>
@@ -169,21 +169,45 @@ function renderProducts(){
  $("productRows").innerHTML=rows.map(p=>`<tr><td>${p.image?'<img class="thumb" src="'+escapeOrderText(p.image)+'" alt="Product">':"No image"}</td><td>${escapeOrderText(p.name||"")}</td><td>${escapeOrderText(p.categoryName||names.get(p.category)||p.category||"—")}</td><td>৳${Number(p.price??0).toLocaleString("en-BD")}</td><td>${Number(p.stock??0)}</td><td><button class="secondary" data-edit="${escapeOrderText(p.id)}">Edit</button> <button class="secondary" data-delete="${escapeOrderText(p.id)}">Delete</button></td></tr>`).join("")||'<tr><td colspan="6" class="muted">No products found.</td></tr>';
 }
 $("productSearch").oninput=renderProducts;$("productCategoryFilter").onchange=renderProducts;
+const PRODUCT_SUBCATEGORIES=[
+ {id:"winter_collection",name:"Winter Collection"},
+ {id:"polo",name:"Polo"},
+ {id:"dropsholder",name:"Dropsholder"},
+ {id:"tshirt",name:"T-Shirt"}
+];
+const WINTER_CHILD_CATEGORIES=[
+ {id:"premium_button_hoodie",name:"Premium Button Hoodie"},
+ {id:"standard_hoodie",name:"Standard Hoodie"},
+ {id:"premium_sweatshirt",name:"Premium Sweatshirt"},
+ {id:"standard_sweatshirt",name:"Standard Sweatshirt"},
+ {id:"premium_highneck",name:"Premium Highneck"},
+ {id:"standard_highneck",name:"Standard Highneck"},
+ {id:"full_zipper_hoodie",name:"Full Zipper Hoodie"},
+ {id:"half_zipper",name:"Half Zipper"}
+];
 function fillGenderCategories(){
- const gender=$("pGender").value,el=$("pCategory"),prev=el.value;
- const rows=productTaxonomy.subcategories.filter(x=>x.parentId===gender);
- el.innerHTML='<option value="">Select category</option>'+rows.map(x=>'<option value="'+escapeOrderText(x.id)+'">'+escapeOrderText(x.name)+'</option>').join("");
+ const el=$("pSubcategory"),prev=el.value;
+ el.innerHTML='<option value="">Select sub category</option>'+PRODUCT_SUBCATEGORIES.map(x=>'<option value="'+x.id+'">'+x.name+'</option>').join("");
+ if(PRODUCT_SUBCATEGORIES.some(x=>x.id===prev))el.value=prev;
+ updateProductChildcategoryOptions();
+}
+function updateProductChildcategoryOptions(){
+ const sub=$("pSubcategory").value,el=$("pChildcategory"),prev=el.value;
+ const rows=sub==="winter_collection"?WINTER_CHILD_CATEGORIES:[];
+ el.disabled=!sub||sub!=="winter_collection";
+ el.innerHTML='<option value="">'+(sub==="winter_collection"?"Select child category":"No child categories for this sub category")+'</option>'+rows.map(x=>'<option value="'+x.id+'">'+x.name+'</option>').join("");
  if(rows.some(x=>x.id===prev))el.value=prev;
 }
 $("pGender").onchange=fillGenderCategories;
+$("pSubcategory").onchange=updateProductChildcategoryOptions;
 async function saveProduct(){
  try{
- const categoryOption=$("pCategory").selectedOptions[0];
- const data={name:$("pName").value.trim(),gender:$("pGender").value,category:$("pCategory").value,categoryName:categoryOption?categoryOption.textContent:"",storeCategory:$("pStoreCategory").value,price:Number($("pPrice").value),newPrice:Number($("pPrice").value),oldPrice:Number($("pOldPrice").value),image:selectedImageData||$("pImage").value.trim(),stock:Number($("pStock").value),description:$("pDescription").value.trim(),shortDescription:$("pDescription").value.trim().slice(0,180),status:$("pStatus").value,updatedAt:new Date().toISOString()};
+ const subOption=$("pSubcategory").selectedOptions[0],childOption=$("pChildcategory").selectedOptions[0];
+ const data={name:$("pName").value.trim(),gender:$("pGender").value,category:$("pSubcategory").value,categoryName:subOption?subOption.textContent:"",subcategory:$("pSubcategory").value,subcategoryName:subOption?subOption.textContent:"",childCategory:$("pChildcategory").value,childCategoryName:childOption?childOption.textContent:"",storeCategory:childOption&&childOption.value?childOption.textContent:(subOption?subOption.textContent:""),price:Number($("pPrice").value),newPrice:Number($("pPrice").value),oldPrice:Number($("pOldPrice").value),image:selectedImageData||$("pImage").value.trim(),stock:Number($("pStock").value),description:$("pDescription").value.trim(),shortDescription:$("pDescription").value.trim().slice(0,180),status:$("pStatus").value,updatedAt:new Date().toISOString()};
  if(!data.name)throw Error("Enter product name.");
  if(!data.gender)throw Error("Select Men or Women.");
- if(!data.category)throw Error("Select a product category.");
- if(!data.storeCategory)throw Error("Select a product display category.");
+ if(!data.subcategory)throw Error("Select a sub category.");
+ if(data.subcategory==="winter_collection"&&!data.childCategory)throw Error("Select a winter collection child category.");
  if(!Number.isFinite(data.oldPrice)||data.oldPrice<0||!Number.isFinite(data.price)||data.price<0)throw Error("Enter valid old and new prices.");
  if(!Number.isFinite(data.stock)||data.stock<0)throw Error("Enter valid stock quantity.");
  if(!data.image)throw Error("Upload a product image or paste an image URL.");
@@ -196,7 +220,7 @@ async function saveProduct(){
 $("saveProduct").onclick=saveProduct;
 function clearProduct(){
  $("pId").value="";
- ["pName","pGender","pCategory","pStoreCategory","pImage","pOldPrice","pPrice","pDiscountPreview","pDescription"].forEach(id=>$(id).value="");
+ ["pName","pGender","pSubcategory","pChildcategory","pImage","pOldPrice","pPrice","pDiscountPreview","pDescription"].forEach(id=>$(id).value="");
  $("pStock").value=0;$("pStatus").value="active";$("pImageFile").value="";selectedImageData="";
  $("imagePreview").textContent="No image selected.";
 }
@@ -207,7 +231,7 @@ $("productRows").onclick=async e=>{
  const p=productsCache.find(x=>x.id===id);if(!p)return;
  if(e.target.dataset.edit){
  $("pId").value=id;$("pName").value=p.name||"";$("pGender").value=p.gender||"men";fillGenderCategories();
- $("pCategory").value=p.category||"";$("pStoreCategory").value=p.storeCategory||"";$("pOldPrice").value=p.oldPrice??0;$("pPrice").value=p.newPrice??p.price??0;
+ $("pSubcategory").value=p.subcategory||p.category||"";updateProductChildcategoryOptions();$("pChildcategory").value=p.childCategory||"";$("pOldPrice").value=p.oldPrice??0;$("pPrice").value=p.newPrice??p.price??0;
  $("pDiscountPreview").value=Number(p.oldPrice)>Number(p.price)?Math.round((p.oldPrice-p.price)/p.oldPrice*100)+"%":"No discount";
  $("pStock").value=p.stock??0;$("pImage").value=(p.image||"").startsWith("data:")?"":(p.image||"");
  selectedImageData=(p.image||"").startsWith("data:")?p.image:"";$("imagePreview").textContent=selectedImageData?"Existing uploaded image loaded.":"No image selected.";
