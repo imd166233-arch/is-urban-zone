@@ -5,12 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0a0a0a">
-<title>IS Urban Zone | Drop Shoulder T-Shirts in Bangladesh</title>
-  <meta name="description" content="Shop stylish drop shoulder T-shirts at IS Urban Zone, Bangladesh. Trendy designs, affordable prices and Cash on Delivery." />
+<title>IS Urban Zone | Premium Fashion</title>
+  <meta name="description" content="Shop premium men\u2019s fashion at IS Urban Zone, Bangladesh. Affordable prices and Cash on Delivery." />
 <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://imd166233-arch.github.io/is-urban-zone/" />
 <meta property="og:title" content="IS Urban Zone | Premium Fashion" />
-<meta property="og:description" content="Discover stylish drop shoulder T-shirts at IS Urban Zone." />
+<meta property="og:description" content="Discover modern everyday fashion at IS Urban Zone." />
 <meta property="og:url" content="https://imd166233-arch.github.io/is-urban-zone/" />
 <meta property="og:type" content="website" />
 <style>
@@ -339,8 +339,8 @@ body:before{display:none!important}
 <section class="section" id="shop">
 <div class="container">
 <div class="section-head"><div><div class="eyebrow">The collection</div><h2>Shop the drop</h2></div><p><span id="resultCount">Loading products...</span> • <span id="totalItems">0</span> designs to explore</p></div>
-<div class="filters"><select id="genderFilter" class="field" onchange="populateCustomerFilters();renderProducts()"><option value="all">Men & Women</option><option value="men">Men</option><option value="women">Women</option></select><select id="categoryFilter" class="field" onchange="populateCustomerFilters();renderProducts()"><option value="all">All categories</option><option value="winter_collection">Winter Collection</option><option value="polo">Polo</option><option value="dropsholder">Dropsholder</option><option value="tshirt">T-Shirt</option></select><select id="storeCategoryFilter" class="field" onchange="renderProducts()"><option value="all">All child categories</option></select><select id="sort" class="field" onchange="renderProducts()"><option value="featured">Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select></div>
-<div id="products" class="products"><div class="empty">Loading Drop Shoulder collection...</div></div>
+<div class="filters"><select id="genderFilter" class="field" onchange="populateCustomerFilters();renderProducts()"><option value="all">Men & Women</option><option value="men">Men</option><option value="women">Women</option></select><select id="categoryFilter" class="field" onchange="populateCustomerFilters();renderProducts()"><option value="all">All categories</option><option value="winter_collection">Winter Collection</option><option value="polo">Polo</option><option value="tshirt">T-Shirt</option></select><select id="storeCategoryFilter" class="field" onchange="renderProducts()"><option value="all">All child categories</option></select><select id="sort" class="field" onchange="renderProducts()"><option value="featured">Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select></div>
+<div id="products" class="products"><div class="empty">Loading products...</div></div>
 </div>
 </section>
 
@@ -356,7 +356,7 @@ body:before{display:none!important}
 </main>
 
 <section class="section" id="customerReviews" style="display:none"><div class="container"><div class="section-head"><div><div class="eyebrow">CUSTOMER FEEDBACK</div><h2>What customers say</h2></div></div><div id="publicReviewList" class="products"></div></div></section>
-<footer class="footer"><div class="container footer-inner"><div>© 2026 IS Urban Zone</div><div>Premium Drop Shoulder Collection</div></div></footer>
+<footer class="footer"><div class="container footer-inner"><div>© 2026 IS Urban Zone</div><div>Everyday Fashion</div></div></footer>
 
 <div class="modal" id="productModal"><div class="modal-box product-detail-box"><button class="close" onclick="closeProductDetails()">×</button><div id="productDetailContent"></div></div></div>
 <div class="modal" id="cartModal">
@@ -382,236 +382,10 @@ body:before{display:none!important}
 </div>
 
 <script>
-const DROP_IMAGES = [
-  "IS-Urban-Zone-Adidas-01.jpg",
-  "IS-Urban-Zone-Adidas-02.jpg",
-  "IS-Urban-Zone-Adidas-03.jpg",
-  "IS-Urban-Zone-Adidas-04.jpg",
-  "IS-Urban-Zone-Adidas-05.jpg",
-  "IS-Urban-Zone-Adidas-06.jpg",
-  "IS-Urban-Zone-Alo-01.jpg",
-  "IS-Urban-Zone-Alo-02.jpg",
-  "IS-Urban-Zone-Alo-03.jpg",
-  "IS-Urban-Zone-Alo-04.jpg",
-  "IS-Urban-Zone-Alo-05.jpg",
-  "IS-Urban-Zone-Alo-06.jpg",
-  "IS-Urban-Zone-Alo-07.jpg",
-  "IS-Urban-Zone-Alpha-01.jpg",
-  "IS-Urban-Zone-Alpha-02.jpg",
-  "IS-Urban-Zone-Alpha-03.jpg",
-  "IS-Urban-Zone-Alpha-04.jpg",
-  "IS-Urban-Zone-Alpha-05.jpg",
-  "IS-Urban-Zone-Alpha-06.jpg",
-  "IS-Urban-Zone-AW-01.jpg",
-  "IS-Urban-Zone-AW-02.jpg",
-  "IS-Urban-Zone-AW-03.jpg",
-  "IS-Urban-Zone-AW-04.jpg",
-  "IS-Urban-Zone-AW-05.jpg",
-  "IS-Urban-Zone-Balmain-01.jpg",
-  "IS-Urban-Zone-Balmain-02.jpg",
-  "IS-Urban-Zone-Balmain-03.jpg",
-  "IS-Urban-Zone-Balmain-04.jpg",
-  "IS-Urban-Zone-Balmain-05.jpg",
-  "IS-Urban-Zone-Balmain-06.jpg",
-  "IS-Urban-Zone-Balmain-07.jpg",
-  "IS-Urban-Zone-California-01.jpg",
-  "IS-Urban-Zone-California-02.jpg",
-  "IS-Urban-Zone-California-03.jpg",
-  "IS-Urban-Zone-California-04.jpg",
-  "IS-Urban-Zone-California-05.jpg",
-  "IS-Urban-Zone-Cartoon-01.jpg",
-  "IS-Urban-Zone-Cartoon-02.jpg",
-  "IS-Urban-Zone-Cartoon-03.jpg",
-  "IS-Urban-Zone-Cartoon-04.jpg",
-  "IS-Urban-Zone-Cartoon-05.jpg",
-  "IS-Urban-Zone-Cartoon-06.jpg",
-  "IS-Urban-Zone-Cartoon-07.jpg",
-  "IS-Urban-Zone-Celine-01.jpg",
-  "IS-Urban-Zone-Celine-02.jpg",
-  "IS-Urban-Zone-Celine-03.jpg",
-  "IS-Urban-Zone-Celine-04.jpg",
-  "IS-Urban-Zone-Dog-01.jpg",
-  "IS-Urban-Zone-Dog-02.jpg",
-  "IS-Urban-Zone-Dog-03.jpg",
-  "IS-Urban-Zone-Dog-04.jpg",
-  "IS-Urban-Zone-Fila-01.jpg",
-  "IS-Urban-Zone-Fila-02.jpg",
-  "IS-Urban-Zone-Fila-03.jpg",
-  "IS-Urban-Zone-Fila-04.jpg",
-  "IS-Urban-Zone-Friend-01.jpg",
-  "IS-Urban-Zone-Friend-02.jpg",
-  "IS-Urban-Zone-Friend-03.jpg",
-  "IS-Urban-Zone-Friend-04.jpg",
-  "IS-Urban-Zone-Friend-05.jpg",
-  "IS-Urban-Zone-Galactic-01.jpg",
-  "IS-Urban-Zone-Galactic-02.jpg",
-  "IS-Urban-Zone-Galactic-03.jpg",
-  "IS-Urban-Zone-Galactic-04.jpg",
-  "IS-Urban-Zone-Galactic-05.jpg",
-  "IS-Urban-Zone-Galactic-06.jpg",
-  "IS-Urban-Zone-Galactic-07.jpg",
-  "IS-Urban-Zone-Galactic-08.jpg",
-  "IS-Urban-Zone-Graphic-01.jpg",
-  "IS-Urban-Zone-Graphic-02.jpg",
-  "IS-Urban-Zone-Graphic-03.jpg",
-  "IS-Urban-Zone-Graphic-04.jpg",
-  "IS-Urban-Zone-Graphic-05.jpg",
-  "IS-Urban-Zone-Graphic-06.jpg",
-  "IS-Urban-Zone-Graphic-07.jpg",
-  "IS-Urban-Zone-Hilfiger-01.jpg",
-  "IS-Urban-Zone-Hilfiger-02.jpg",
-  "IS-Urban-Zone-Hilfiger-03.jpg",
-  "IS-Urban-Zone-Hilfiger-04.jpg",
-  "IS-Urban-Zone-Hilfiger-05.jpg",
-  "IS-Urban-Zone-Hilfiger-06.jpg",
-  "IS-Urban-Zone-Lee-01.jpg",
-  "IS-Urban-Zone-Lee-02.jpg",
-  "IS-Urban-Zone-Lee-03.jpg",
-  "IS-Urban-Zone-Lee-04.jpg",
-  "IS-Urban-Zone-Lee-05.jpg",
-  "IS-Urban-Zone-Lee-06.jpg",
-  "IS-Urban-Zone-Lee-07.jpg",
-  "IS-Urban-Zone-Lee-08.jpg",
-  "IS-Urban-Zone-Lee-09.jpg",
-  "IS-Urban-Zone-LV-01.jpg",
-  "IS-Urban-Zone-LV-02.jpg",
-  "IS-Urban-Zone-LV-03.jpg",
-  "IS-Urban-Zone-LV-04.jpg",
-  "IS-Urban-Zone-LV-05.jpg",
-  "IS-Urban-Zone-LV-06.jpg",
-  "IS-Urban-Zone-Man-01.jpg",
-  "IS-Urban-Zone-Man-02.jpg",
-  "IS-Urban-Zone-Man-03.jpg",
-  "IS-Urban-Zone-Man-04.jpg",
-  "IS-Urban-Zone-Man-05.jpg",
-  "IS-Urban-Zone-MpMuke-01.jpg",
-  "IS-Urban-Zone-MpMuke-02.jpg",
-  "IS-Urban-Zone-MpMuke-03.jpg",
-  "IS-Urban-Zone-MpMuke-04.jpg",
-  "IS-Urban-Zone-North-Face-01.jpg",
-  "IS-Urban-Zone-North-Face-02.jpg",
-  "IS-Urban-Zone-North-Face-03.jpg",
-  "IS-Urban-Zone-North-Face-04.jpg",
-  "IS-Urban-Zone-North-Face-05.jpg",
-  "IS-Urban-Zone-North-Face-06.jpg",
-  "IS-Urban-Zone-North-Face-07.jpg",
-  "IS-Urban-Zone-NY-01.jpg",
-  "IS-Urban-Zone-NY-02.jpg",
-  "IS-Urban-Zone-NY-03.jpg",
-  "IS-Urban-Zone-NY-04.jpg",
-  "IS-Urban-Zone-NY-05.jpg",
-  "IS-Urban-Zone-NY-06.jpg",
-  "IS-Urban-Zone-P-Mock-01.jpg",
-  "IS-Urban-Zone-P-Mock-02.jpg",
-  "IS-Urban-Zone-P-Mock-03.jpg",
-  "IS-Urban-Zone-P-Mock-04.jpg",
-  "IS-Urban-Zone-P-Mock-05.jpg",
-  "IS-Urban-Zone-P-Mock-06.jpg",
-  "IS-Urban-Zone-P-Mock-Guitar-01.jpg",
-  "IS-Urban-Zone-P-Mock-Guitar-02.jpg",
-  "IS-Urban-Zone-P-Mock-Guitar-03.jpg",
-  "IS-Urban-Zone-Paris-01.jpg",
-  "IS-Urban-Zone-Paris-02.jpg",
-  "IS-Urban-Zone-Paris-03.jpg",
-  "IS-Urban-Zone-Paris-04.jpg",
-  "IS-Urban-Zone-Paris-05.jpg",
-  "IS-Urban-Zone-Paris-06.jpg",
-  "IS-Urban-Zone-Paris-07.jpg",
-  "IS-Urban-Zone-Paris-08.jpg",
-  "IS-Urban-Zone-Paris-09.jpg",
-  "IS-Urban-Zone-Paris-10.jpg",
-  "IS-Urban-Zone-Paris-11.jpg",
-  "IS-Urban-Zone-Paris-12.jpg",
-  "IS-Urban-Zone-Paris-13.jpg",
-  "IS-Urban-Zone-Paris-14.jpg",
-  "IS-Urban-Zone-Paris-15.jpg",
-  "IS-Urban-Zone-Paris-16.jpg",
-  "IS-Urban-Zone-Paris-Graphic-01.jpg",
-  "IS-Urban-Zone-Puma-01.jpg",
-  "IS-Urban-Zone-Puma-02.jpg",
-  "IS-Urban-Zone-Puma-03.jpg",
-  "IS-Urban-Zone-Puma-04.jpg",
-  "IS-Urban-Zone-Puma-05.jpg",
-  "IS-Urban-Zone-Puma-06.jpg",
-  "IS-Urban-Zone-Puma-07.jpg",
-  "IS-Urban-Zone-Puma-08.jpg",
-  "IS-Urban-Zone-Puma-09.jpg",
-  "IS-Urban-Zone-Puma-10.jpg",
-  "IS-Urban-Zone-Puma-11.jpg",
-  "IS-Urban-Zone-Puma-12.jpg",
-  "IS-Urban-Zone-Romance-Lee-01.jpg",
-  "IS-Urban-Zone-Romance-Lee-02.jpg",
-  "IS-Urban-Zone-Romance-Lee-03.jpg",
-  "IS-Urban-Zone-Romance-Lee-04.jpg",
-  "IS-Urban-Zone-Romance-Lee-05.jpg",
-  "IS-Urban-Zone-Romance-Lee-06.jpg",
-  "IS-Urban-Zone-Romance-Lee-07.jpg",
-  "IS-Urban-Zone-Romance-Lee-08.jpg",
-  "IS-Urban-Zone-Santa-01.jpg",
-  "IS-Urban-Zone-Santa-02.jpg",
-  "IS-Urban-Zone-Santa-03.jpg",
-  "IS-Urban-Zone-Santa-04.jpg",
-  "IS-Urban-Zone-Santa-05.jpg",
-  "IS-Urban-Zone-Santa-06.jpg",
-  "IS-Urban-Zone-Santa-07.jpg",
-  "IS-Urban-Zone-Santa-08.jpg",
-  "IS-Urban-Zone-STA-01.jpg",
-  "IS-Urban-Zone-STA-02.jpg",
-  "IS-Urban-Zone-STA-03.jpg",
-  "IS-Urban-Zone-STA-04.jpg",
-  "IS-Urban-Zone-Typography-01.jpg",
-  "IS-Urban-Zone-Typography-02.jpg",
-  "IS-Urban-Zone-Typography-03.jpg",
-  "IS-Urban-Zone-Typography-04.jpg",
-  "IS-Urban-Zone-Typography-05.jpg",
-  "IS-Urban-Zone-Typography-06.jpg",
-  "IS-Urban-Zone-Typography-07.jpg",
-  "IS-Urban-Zone-USA-01.jpg",
-  "IS-Urban-Zone-USA-02.jpg",
-  "IS-Urban-Zone-USA-03.jpg",
-  "IS-Urban-Zone-USA-04.jpg",
-  "IS-Urban-Zone-USA-05.jpg",
-  "IS-Urban-Zone-USA-06.jpg",
-  "IS-Urban-Zone-USA-07.jpg",
-  "IS-Urban-Zone-USA-08.jpg",
-  "IS-Urban-Zone-USA-09.jpg",
-  "IS-Urban-Zone-USA-10.jpg",
-  "IS-Urban-Zone-USA-11.jpg",
-  "IS-Urban-Zone-USA-12.jpg",
-  "IS-Urban-Zone-USA-13.jpg",
-  "IS-Urban-Zone-W-Cap-01.jpg",
-  "IS-Urban-Zone-W-Cap-02.jpg",
-  "IS-Urban-Zone-W-Cap-03.jpg",
-  "IS-Urban-Zone-W-Cap-04.jpg"
-];
-
-const OWNER = "imd166233-arch";
-const REPO = "is-urban-zone";
-const BRANCH = "main";
-const PRICE = 500;
 let PRODUCTS = [];
 window.availableStoreSizes = [];
 let cart = [];
 
-function prettyName(filename){
-  return filename.replace(/\.[^/.]+$/,"")
-    .replace(/^IS-Urban-Zone-/i,"")
-    .replace(/[-_]+/g," ")
-    .replace(/\s+/g," ")
-    .trim();
-}
-
-function loadProducts(){
-  PRODUCTS = DROP_IMAGES.map((filename,i)=>({
-    id:i+1,
-    name:"",
-    category:"dropshoulder",
-    price:PRICE,
-    image:`https://${OWNER}.github.io/${REPO}/${encodeURIComponent(filename).replace(/%2F/g,"/")}`,
-    desc:"Premium Drop Shoulder • Modern men's fashion"
-  }));
-  renderProducts();
-}
 function normalizeCategory(value){return String(value||"").trim().toLowerCase().replace(/[^a-z]/g,"");}
 function categoryKey(p){
  const raw=String(p.subcategory||p.category||p.categoryName||"").trim().toLowerCase();
@@ -629,7 +403,7 @@ function populateCustomerFilters(){
  if(!category||!child)return;
  const currentCategory=category.value,currentChild=child.value;
  const visible=PRODUCTS.filter(p=>gender==="all"||String(p.gender||"men").toLowerCase()===gender);
- const main=[["winter_collection","Winter Collection"],["polo","Polo"],["dropsholder","Dropsholder"],["tshirt","T-Shirt"]];
+ const main=[["winter_collection","Winter Collection"],["polo","Polo"],["tshirt","T-Shirt"]];
  category.innerHTML='<option value="all">All categories</option>'+main.map(([id,name])=>'<option value="'+id+'">'+name+'</option>').join("");
  if(main.some(x=>x[0]===currentCategory))category.value=currentCategory;
  const selected=category.value;
@@ -637,7 +411,6 @@ function populateCustomerFilters(){
  const preferred={
   winter_collection:["Premium Button Hoodie","Standard Hoodie","Premium Sweatshirt","Standard Sweatshirt","Premium Highneck","Standard Highneck","Full Zipper Hoodie","Half Zipper"],
   polo:["Premium Polo","Standard Polo"],
-  dropsholder:["Premium Dropsholder","Standard Dropsholder"],
   tshirt:["Premium T-Shirt","Standard T-Shirt"]
  };
  const choices=selected==="all"?childNames:(preferred[selected]||childNames);
@@ -763,7 +536,7 @@ try {
         desc: data.description || data.shortDescription || "Premium fashion",
         sizes: Array.isArray(data.sizes) ? data.sizes.map(size => String(size).trim()).filter(Boolean) : undefined
       };
-    }).filter(product => product.image);
+    }).filter(product => product.image && categoryKey(product)!=="dropsholder");
     // Remove duplicate product records that point to the same image in the same category.
     // Prefer a regular admin-managed product over an imported legacy copy.
     const uniqueCloud = new Map();
@@ -777,14 +550,12 @@ try {
       if (!previous || (previous.legacy && !product.legacy)) uniqueCloud.set(key, product);
     });
     const deduplicatedCloudProducts = Array.from(uniqueCloud.values());
-    PRODUCTS = cloudProducts.some(product => product.legacy)
-      ? deduplicatedCloudProducts
-      : [...PRODUCTS, ...deduplicatedCloudProducts];
+    PRODUCTS = deduplicatedCloudProducts;
   }
   populateCustomerFilters();
   renderProducts();
 } catch (error) {
-  console.error("Could not load Firestore catalog; showing existing catalog.", error);
+  PRODUCTS=[];populateCustomerFilters();renderProducts();console.error("Could not load Firestore catalog.", error);
 }
 </script>
 
