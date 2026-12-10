@@ -234,9 +234,14 @@ async function saveProduct(){
  }catch(e){status(e.message)}
 }
 $("saveProduct").onclick=saveProduct;
-$("deleteDropsholderProducts").onclick=async()=>{
- const matches=productsCache.filter(p=>String(p.subcategory||p.category||"").trim().toLowerCase().replace(/[ _-]/g,"")==="dropsholder" || String(p.subcategoryName||p.categoryName||p.storeCategory||"").trim().toLowerCase().replace(/[ _-]/g,"")==="dropsholder");
- if(!matches.length){status("No Dropsholder products found.");rlick=clearProduct;
+
+function clearProduct(){
+ $("pId").value="";
+ ["pName","pGender","pSubcategory","pChildcategory","pSizes","pImage","pOldPrice","pPrice","pDiscountPreview","pDescription"].forEach(id=>$(id).value="");
+ $("pStock").value=0;$("pStatus").value="active";$("pImageFile").value="";selectedImageData="";
+ $("imagePreview").textContent="No image selected.";
+}
+$("clearProduct").onclick=clearProduct;
 $("productRows").onclick=async e=>{
  const id=e.target.dataset.edit||e.target.dataset.delete;if(!id)return;
  const p=productsCache.find(x=>x.id===id);if(!p)return;
