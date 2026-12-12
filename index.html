@@ -579,7 +579,7 @@ try {
     dots.forEach((dot,i)=>dot.classList.toggle("active",i===current));
   }
   function stop(){if(timer){clearInterval(timer);timer=null;}}
-  function start(){stop();if(!paused && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){timer=setInterval(()=>show(current+1),5000);}}
+  function start(){stop();if(!paused){timer=setInterval(()=>show(current+1),4000);}}
   window.changeFashionSlide=function(step){show(current+step);start();};
   window.goFashionSlide=function(index){show(index);start();};
   window.toggleFashionAutoplay=function(){
@@ -589,10 +589,6 @@ try {
     if(paused)stop();else start();
   };
   slides.forEach((slide)=>slide.querySelector(".fashion-model").addEventListener("click",()=>{show(current+1);start();}));
-  carousel.addEventListener("mouseenter",stop);
-  carousel.addEventListener("mouseleave",start);
-  carousel.addEventListener("focusin",stop);
-  carousel.addEventListener("focusout",()=>{if(!paused)start();});
   show(0);start();
 })();
 
