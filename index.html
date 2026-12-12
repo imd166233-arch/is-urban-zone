@@ -294,6 +294,16 @@ body:before{display:none!important}
   .fashion-banner{height:auto!important;aspect-ratio:16/9!important}
   .fashion-slide .fashion-model{object-fit:cover!important;object-position:center!important}
 }
+
+/* Ensure both carousel images paint above the slide background */
+.fashion-slide{background:transparent!important}
+.fashion-slide .fashion-model{
+  display:block!important;
+  position:absolute!important;
+  z-index:0!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
 </style>
 
 </head>
@@ -321,7 +331,7 @@ body:before{display:none!important}
 </div><div class="fashion-index">IS / 001</div>
 </div>
 <div class="fashion-slide">
-<img class="fashion-model" src="images/banner-slide-2.webp" alt="IS Urban Zone premium fashion banner, second slide" loading="lazy">
+<img class="fashion-model" src="images/banner-slide-2.webp" alt="IS Urban Zone premium fashion banner, second slide" loading="eager">
 <div class="fashion-copy">
 <div class="eyebrow">IS URBAN ZONE · EVERYDAY STYLE</div>
 <h1>Layer up.<br><em>Stand out.</em></h1>
