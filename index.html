@@ -275,7 +275,7 @@ body:before{display:none!important}
 /* Show the complete supplied banner artwork without cropping or overlaying it */
 .fashion-banner{
   height:auto!important;
-  aspect-ratio:8/3!important;
+  aspect-ratio:16/9!important;
   min-height:0!important;
   background:#f6f2e9!important;
   overflow:hidden!important;
@@ -284,15 +284,15 @@ body:before{display:none!important}
   width:100%!important;
   height:100%!important;
   inset:0!important;
-  object-fit:contain!important;
+  object-fit:cover!important;
   object-position:center center!important;
   background:#f6f2e9!important;
 }
 .fashion-banner:after{display:none!important}
 .fashion-copy,.fashion-index{display:none!important}
 @media(max-width:700px){
-  .fashion-banner{height:auto!important;aspect-ratio:8/3!important}
-  .fashion-slide .fashion-model{object-fit:contain!important;object-position:center!important}
+  .fashion-banner{height:auto!important;aspect-ratio:16/9!important}
+  .fashion-slide .fashion-model{object-fit:cover!important;object-position:center!important}
 }
 </style>
 
@@ -311,7 +311,7 @@ body:before{display:none!important}
 <main id="home">
 <section class="hero single-fashion-banner" id="home"><div class="container"><div class="fashion-banner" id="fashionCarousel" aria-label="IS Urban Zone fashion banners">
 <div class="fashion-slide active">
-<img class="fashion-model" src="https://images.unsplash.com/photo-1583195763986-0231686dcd43?auto=format&fit=crop&fm=jpg&w=3000&q=95" alt="Male fashion model for IS Urban Zone" fetchpriority="high">
+<img class="fashion-model" src="images/banner-model.webp" alt="Male fashion model for IS Urban Zone" fetchpriority="high">
 <div class="fashion-copy">
 <div class="eyebrow">IS URBAN ZONE · NEW COLLECTION</div>
 <h1>Own the<br><em>street style.</em></h1>
